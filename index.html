@@ -132,6 +132,9 @@
 
     <!-- ==================== 分頁 3：行程總覽 ==================== -->
     <section id="tab-itinerary" class="tab-panel hidden animate-fade-in">
+      <!-- 台東 3 日天氣預報卡片（支援即時更新與點擊切換天數） -->
+      <div id="weatherOverview" class="mb-3"></div>
+
       <!-- 每日切換 -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 mb-3 flex gap-1.5">
         <button id="btn-day-0" onclick="renderItinerary(0)" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm">
@@ -378,6 +381,135 @@
     ];
 
     // =========================================================================
+    // 📦 資料區 4：台東 3 日天氣預報（內建最新參考值，開啟網頁後會自動即時更新）
+    // =========================================================================
+    let currentItineraryDay = 0;
+    let weatherStatusText = "行前預報參考";
+
+    const WEATHER_DATA = [
+      {
+        date: "2026-12-25",
+        label: "12/25 (五)",
+        icon: "⛅",
+        desc: "多雲偶陣雨",
+        tempMin: 18,
+        tempMax: 24,
+        rainProb: 35,
+        tip: "鋒面通過，白天仍算舒適但偶有短暫雨，伯朗大道騎車建議採洋蔥式穿搭並隨身攜帶摺疊傘或輕便雨衣。"
+      },
+      {
+        date: "2026-12-26",
+        label: "12/26 (六)",
+        icon: "🌥️",
+        desc: "陰時多雲偏涼",
+        tempMin: 15,
+        tempMax: 19,
+        rainProb: 30,
+        tip: "強冷空氣南下、愈晚愈冷！三仙台與東海岸海風較強，體感溫度偏低，請務必攜帶防風保暖厚外套。"
+      },
+      {
+        date: "2026-12-27",
+        label: "12/27 (日)",
+        icon: "☁️",
+        desc: "陰時多雲轉乾冷",
+        tempMin: 13,
+        tempMax: 18,
+        rainProb: 20,
+        tip: "早晚偏冷（低溫約 13–15°C），多良車站海風明顯，建議戴帽子或圍巾防風保暖，回程台北氣溫更低請備妥外套。"
+      }
+    ];
+
+    // 將 Open-Meteo WMO 天氣代碼轉成圖示與中文描述
+    function mapWmoCode(code) {
+      if (code === 0) return { icon: "☀️", desc: "晴朗" };
+      if (code === 1 || code === 2) return { icon: "⛅", desc: "晴時多雲" };
+      if (code === 3) return { icon: "☁️", desc: "陰天多雲" };
+      if (code === 45 || code === 48) return { icon: "🌫️", desc: "起霧" };
+      if ([51, 53, 55, 80].includes(code)) return { icon: "🌦️", desc: "偶有短暫雨" };
+      if ([61, 63, 65, 81, 82].includes(code)) return { icon: "🌧️", desc: "陰有雨" };
+      if ([95, 96, 99].includes(code)) return { icon: "⛈️", desc: "雷陣雨" };
+      return { icon: "🌥️", desc: "陰時多雲" };
+    }
+
+    // 靜默抓取台東 12/25–12/27 即時預報（離線或失敗時自動保留內建預報）
+    async function fetchLiveWeather() {
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=22.7583&longitude=121.1444&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&start_date=2026-12-25&end_date=2026-12-27";
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.daily || !data.daily.time || data.daily.time.length < 3) return;
+
+        for (let i = 0; i < 3; i++) {
+          const mapped = mapWmoCode(data.daily.weather_code[i]);
+          WEATHER_DATA[i].icon = mapped.icon;
+          WEATHER_DATA[i].desc = mapped.desc;
+          WEATHER_DATA[i].tempMin = Math.round(data.daily.temperature_2m_min[i]);
+          WEATHER_DATA[i].tempMax = Math.round(data.daily.temperature_2m_max[i]);
+          if (data.daily.precipitation_probability_max && data.daily.precipitation_probability_max[i] !== null) {
+            WEATHER_DATA[i].rainProb = Math.round(data.daily.precipitation_probability_max[i]);
+          }
+        }
+        weatherStatusText = "即時氣象更新";
+        renderWeatherCards();
+        renderItinerary(currentItineraryDay);
+      } catch (err) {
+        // 離線或網路受限時維持內建行前預報資料，不影響畫面操作
+      }
+    }
+
+    // 產生 3 日天氣預報卡片 HTML（可同時用於首頁與行程分頁）
+    function buildWeatherWidgetHtml(isHomeMode) {
+      return `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-bold text-slate-800">🌤️ 台東 3 日天氣預報</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${weatherStatusText === '即時氣象更新' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}">
+                ${weatherStatusText}
+              </span>
+            </div>
+            <a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10014" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-tealMain hover:underline shrink-0">
+              氣象署 ↗
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            ${WEATHER_DATA.map((w, idx) => {
+              const isSelected = !isHomeMode && idx === currentItineraryDay;
+              return `
+                <button
+                  onclick="${isHomeMode ? `switchTab('itinerary'); renderItinerary(${idx});` : `renderItinerary(${idx});`}"
+                  class="text-left rounded-xl p-2.5 border transition active:scale-95 ${isSelected ? 'bg-tealLight border-tealMain ring-1 ring-tealMain/30' : 'bg-slate-50/80 border-slate-100 hover:border-teal-200'}"
+                >
+                  <div class="text-[11px] font-bold ${isSelected ? 'text-tealMain' : 'text-slate-600'} text-center">${w.label}</div>
+                  <div class="text-2xl text-center my-1 leading-none">${w.icon}</div>
+                  <div class="text-xs font-bold text-slate-800 text-center">${w.tempMin}°–${w.tempMax}°C</div>
+                  <div class="text-[10px] text-slate-500 text-center truncate mt-0.5">${w.desc}</div>
+                  <div class="text-[10px] text-sky-600 font-semibold text-center mt-0.5">💧 ${w.rainProb}%</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${isHomeMode ? `
+            <div class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-amber-800 bg-amber-50/70 rounded-xl px-2.5 py-2 leading-relaxed">
+              🧥 <strong>保暖提醒：</strong>12/26–27 強冷空氣南下且海邊風大，請備妥<strong>防風厚外套</strong>與輕便雨具！點擊任一天可看行程。
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderWeatherCards() {
+      const overviewEl = document.getElementById('weatherOverview');
+      if (overviewEl) overviewEl.innerHTML = buildWeatherWidgetHtml(false);
+
+      const homeSlotEl = document.getElementById('homeWeatherSlot');
+      if (homeSlotEl) homeSlotEl.innerHTML = buildWeatherWidgetHtml(true);
+    }
+
+    // =========================================================================
     // ⚙️ 導覽切換邏輯
     // =========================================================================
     function switchTab(tabName) {
@@ -534,12 +666,14 @@
 
       if (!keyword) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
-            <div class="text-4xl mb-2">🌊</div>
-            <p class="text-sm font-bold text-slate-700">歡迎使用 2026 菲力台東旅遊隨身手冊</p>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">輸入姓名（支援部分字詞）、別稱或房號，<br>即可一次查看去回程火車、遊覽車、桌次與室友！</p>
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center">
+            <div class="text-3xl mb-1.5">🌊</div>
+            <p class="text-sm font-bold text-slate-700">歡迎使用 2026 菲力台東同仁旅遊隨身手冊</p>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">輸入姓名（支援部分字詞）、別稱或房號，<br>即可一次查看去回程火車、遊覽車、桌次與室友！</p>
           </div>
+          <div id="homeWeatherSlot"></div>
         `;
+        renderWeatherCards();
         return;
       }
 
@@ -770,6 +904,9 @@
     }
 
     function renderItinerary(dayIdx) {
+      currentItineraryDay = dayIdx;
+      renderWeatherCards();
+
       [0, 1, 2].forEach(i => {
         const btn = document.getElementById(`btn-day-${i}`);
         btn.className = i === dayIdx
@@ -778,8 +915,18 @@
       });
 
       const dayData = ITINERARY_DATA[dayIdx];
+      const dayWeather = WEATHER_DATA[dayIdx];
       document.getElementById('itineraryContainer').innerHTML = `
-        <h3 class="font-bold text-tealMain text-base mb-4 pb-2 border-b border-slate-100">${dayData.dayTitle}</h3>
+        <h3 class="font-bold text-tealMain text-base mb-3 pb-2 border-b border-slate-100">${dayData.dayTitle}</h3>
+        <div class="mb-4 bg-sky-50/70 border border-sky-100 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="text-xl leading-none mt-0.5">${dayWeather.icon}</span>
+          <div class="text-xs leading-relaxed">
+            <div class="font-bold text-sky-900">
+              當日預報：${dayWeather.desc}｜${dayWeather.tempMin}°–${dayWeather.tempMax}°C｜降雨機率 ${dayWeather.rainProb}%
+            </div>
+            <div class="text-sky-800/90 mt-0.5">${dayWeather.tip}</div>
+          </div>
+        </div>
         <div class="relative border-l-2 border-teal-200 ml-3 space-y-5 pb-1">
           ${dayData.events.map(ev => {
             const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}`;
@@ -913,6 +1060,7 @@
       renderBus(1);
       renderDining();
       renderRooms('all');
+      fetchLiveWeather();
     });
   </script>
 </body>
