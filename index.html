@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <!-- 防止搜尋引擎收錄，保護同仁房號與名單隱私 -->
+  <!-- 防止搜尋引擎收錄，保護同仁個資與房號 -->
   <meta name="robots" content="noindex, nofollow">
   <title>2026 菲力台東同仁旅遊隨身手冊</title>
-  <!-- Tailwind CSS CDN -->
+  <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <!-- 載入 Noto Sans TC 與 Inter 字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,993 +20,1504 @@
             tealMain: '#0f766e',
             tealDark: '#115e59',
             tealLight: '#f0fdfa',
-            sunOrange: '#f59e0b',
-            sunLight: '#fffbeb',
-            bgSoft: '#f4f7f6'
+            oceanBlue: '#0284c7',
+            sandBg: '#f8fafc'
           },
           fontFamily: {
-            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif']
+            sans: ['"Noto Sans TC"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body {
-      background-color: #f4f7f6;
+      background-color: #f1f5f9;
       color: #1e293b;
       -webkit-tap-highlight-color: transparent;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    /* 隱藏橫向捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
+      animation: fadeIn 0.22s ease-out forwards;
     }
   </style>
 </head>
-<body class="pb-24 min-h-screen flex flex-col">
+<body class="min-h-screen pb-24">
 
-  <!-- 頂部視覺標題區 -->
-  <header class="bg-gradient-to-br from-tealMain to-tealDark text-white px-5 pt-6 pb-8 rounded-b-3xl shadow-md relative overflow-hidden">
-    <div class="absolute -top-10 -right-10 w-36 h-36 bg-white/10 rounded-full pointer-events-none"></div>
-    <div class="absolute -bottom-8 -left-8 w-24 h-24 bg-sunOrange/20 rounded-full pointer-events-none"></div>
+  <!-- ==================== 頂部主題標頭 ==================== -->
+  <header class="bg-gradient-to-br from-tealMain via-teal-700 to-cyan-800 text-white pt-6 pb-8 px-4 rounded-b-[28px] shadow-md relative overflow-hidden">
+    <!-- 裝飾光暈 -->
+    <div class="absolute -top-10 -right-10 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="absolute -bottom-8 -left-8 w-28 h-28 bg-cyan-300/15 rounded-full blur-xl pointer-events-none"></div>
 
-    <div class="max-w-lg mx-auto relative z-10">
-      <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium mb-2">
+    <div class="max-w-lg mx-auto relative z-10 text-center">
+      <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium mb-2 border border-white/20">
         <span>🌴</span>
-        <span>2026/12/25 (五) – 12/27 (日)｜三天兩夜</span>
-      </div>
-      <h1 class="text-2xl font-bold tracking-wide">2026 菲力台東同仁旅遊隨身手冊</h1>
-      <p class="text-teal-100 text-xs mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span>🚆 去程 410次 (08:02)</span>
+        <span>2026/12/25 (五) – 12/27 (日)</span>
         <span>•</span>
-        <span>回程 427次 (15:25)</span>
-      </p>
+        <span>共 66 人</span>
+      </div>
+      <h1 class="text-2xl font-bold tracking-wide">菲力台東同仁旅遊手冊</h1>
+      <p class="text-xs text-teal-100 mt-1">住宿：鮪魚家族飯店臺東館｜去程 410 次 / 回程 427 次</p>
     </div>
   </header>
 
-  <!-- 主要內容區 -->
-  <main class="flex-1 w-full max-w-lg mx-auto px-4 -mt-4 relative z-20">
+  <!-- ==================== 主內容區 ==================== -->
+  <main class="max-w-lg mx-auto px-3.5 -mt-4 relative z-20">
 
-    <!-- ==================== 分頁 1：個人查詢（預設首頁） ==================== -->
+    <!-- ==================== 分頁 1：個人查詢 ==================== -->
     <section id="tab-search" class="tab-panel animate-fade-in">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 mb-4">
-        <label for="searchInput" class="block text-xs font-semibold text-tealMain mb-2">
-          輸入姓名、別稱或房號，立即查詢專屬資訊
+      <!-- 搜尋卡片 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 mb-3.5">
+        <label for="searchInput" class="block text-xs font-bold text-slate-500 mb-2">
+          🔍 查詢個人與同行家人（輸入姓名、房號或「素食」）
         </label>
-        <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">🔍</span>
+        <div class="relative flex items-center">
           <input
             type="text"
             id="searchInput"
-            placeholder="例如：督導、總監、素食、702..."
-            class="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-tealMain focus:bg-white transition"
+            placeholder="例如：鍾季達、督導、總監、702..."
             oninput="handleSearch()"
+            class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-tealMain focus:bg-white transition"
           >
           <button
             id="clearSearchBtn"
             onclick="clearSearch()"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center hover:bg-slate-300"
+            class="hidden absolute right-2.5 w-7 h-7 rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 flex items-center justify-center text-xs font-bold transition"
             aria-label="清除搜尋"
           >✕</button>
         </div>
 
-        <!-- 常用快速點選標籤 -->
-        <div class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <span class="text-xs text-slate-400 shrink-0">快速查：</span>
-          <button onclick="quickSearch('總監')" class="px-2.5 py-1 bg-tealLight text-tealMain rounded-lg text-xs font-medium shrink-0 active:scale-95 transition">總監</button>
-          <button onclick="quickSearch('督導')" class="px-2.5 py-1 bg-tealLight text-tealMain rounded-lg text-xs font-medium shrink-0 active:scale-95 transition">督導</button>
-          <button onclick="quickSearch('素食')" class="px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-medium shrink-0 active:scale-95 transition">🥬 素食名單</button>
-          <button onclick="quickSearch('楊淳雅')" class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg text-xs font-medium shrink-0 active:scale-95 transition">楊淳雅</button>
+        <!-- 快速篩選按鈕 -->
+        <div class="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-[11px] text-slate-400 shrink-0">快選：</span>
+          <button onclick="quickSearch('總監')" class="shrink-0 px-2.5 py-1 rounded-lg bg-tealLight text-tealMain text-xs font-bold border border-teal-200 active:scale-95 transition">總監</button>
+          <button onclick="quickSearch('督導')" class="shrink-0 px-2.5 py-1 rounded-lg bg-tealLight text-tealMain text-xs font-bold border border-teal-200 active:scale-95 transition">督導</button>
+          <button onclick="quickSearch('素食')" class="shrink-0 px-2.5 py-1 rounded-lg bg-lime-50 text-lime-700 text-xs font-bold border border-lime-200 active:scale-95 transition">🥬 素食</button>
+          <button onclick="quickSearch('家人')" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200 active:scale-95 transition">👨‍👩‍👧‍👦 攜伴同仁</button>
         </div>
       </div>
 
-      <!-- 搜尋結果容器 -->
+      <!-- 首頁天氣預報卡片（未輸入搜尋時顯示，點選可跳至當天行程） -->
+      <div id="homeWeatherCard" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 mb-3.5">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base">🌤️</span>
+            <h2 class="text-sm font-bold text-slate-800">台東 3 日天氣預報</h2>
+            <span id="weatherStatusBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-medium">預報參考</span>
+          </div>
+          <a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10014" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-tealMain hover:underline">
+            氣象署 ↗
+          </a>
+        </div>
+        <div id="homeWeatherGrid" class="grid grid-cols-3 gap-2"></div>
+        <p class="text-[11px] text-slate-500 mt-2.5 bg-sky-50/80 border border-sky-100 rounded-xl px-2.5 py-2 leading-relaxed">
+          🧥 <strong>穿搭小提醒：</strong>12/25 偶雨建議帶摺疊傘；12/26–27 轉冷且東海岸風大，務必攜帶防風厚外套。點選任一天可查看當天詳細行程！
+        </p>
+      </div>
+
+      <!-- 個人查詢結果容器 -->
       <div id="searchResults" class="space-y-3"></div>
     </section>
 
     <!-- ==================== 分頁 2：火車座位 ==================== -->
     <section id="tab-train" class="tab-panel hidden animate-fade-in">
-      <!-- 去程 / 回程切換按鈕 -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 mb-4 flex gap-2">
-        <button id="btn-train-go" onclick="renderTrain('go')" class="flex-1 py-2.5 rounded-xl font-bold text-sm transition bg-tealMain text-white shadow-sm">
-          🚆 去程 12/25 (410次)
+      <!-- 去程 / 回程切換 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 mb-3 grid grid-cols-2 gap-1.5">
+        <button id="btn-train-go" onclick="renderTrain('go')" class="py-2.5 rounded-xl font-bold text-sm transition bg-tealMain text-white shadow-sm">
+          🚆 去程 410 次 (12/25)
         </button>
-        <button id="btn-train-back" onclick="renderTrain('back')" class="flex-1 py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50">
-          🚆 回程 12/27 (427次)
+        <button id="btn-train-back" onclick="renderTrain('back')" class="py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50">
+          🚆 回程 427 次 (12/27)
         </button>
       </div>
 
-      <!-- 班次資訊與車廂座位清單容器 -->
-      <div id="trainContainer" class="space-y-4"></div>
+      <!-- 班次與訂單資訊 -->
+      <div id="trainMetaCard" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 mb-3"></div>
+
+      <!-- 車廂座位圖容器 -->
+      <div id="trainSeatsContainer" class="space-y-3.5"></div>
     </section>
 
     <!-- ==================== 分頁 3：行程總覽 ==================== -->
     <section id="tab-itinerary" class="tab-panel hidden animate-fade-in">
-      <!-- 台東 3 日天氣預報卡片（支援即時更新與點擊切換天數） -->
-      <div id="weatherOverview" class="mb-3"></div>
-
-      <!-- 每日切換 -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 mb-3 flex gap-1.5">
-        <button id="btn-day-0" onclick="renderItinerary(0)" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm">
-          Day 1 (12/25)
+      <!-- 天數切換 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 mb-3 grid grid-cols-3 gap-1.5">
+        <button id="btn-day-0" onclick="renderItinerary(0)" class="py-2 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm">
+          Day 1<br><span class="text-[10px] font-normal opacity-90">12/25 (五)</span>
         </button>
-        <button id="btn-day-1" onclick="renderItinerary(1)" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
-          Day 2 (12/26)
+        <button id="btn-day-1" onclick="renderItinerary(1)" class="py-2 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+          Day 2<br><span class="text-[10px] font-normal opacity-80">12/26 (六)</span>
         </button>
-        <button id="btn-day-2" onclick="renderItinerary(2)" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
-          Day 3 (12/27)
+        <button id="btn-day-2" onclick="renderItinerary(2)" class="py-2 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+          Day 3<br><span class="text-[10px] font-normal opacity-80">12/27 (日)</span>
         </button>
       </div>
 
+      <!-- 當天專屬天氣與提醒卡片 -->
+      <div id="dayWeatherBanner" class="mb-3"></div>
+
       <!-- 行程時間軸容器 -->
-      <div id="itineraryContainer" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4"></div>
+      <div id="itineraryContainer" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== 分頁 4：分組總表 ==================== -->
+    <!-- ==================== 分頁 4：分組總表（遊覽車 / 桌次 / 住宿） ==================== -->
     <section id="tab-groups" class="tab-panel hidden animate-fade-in">
-      <!-- 子分類切換：遊覽車 / 用餐桌次 / 住宿分房 -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 mb-4 flex gap-1.5">
-        <button id="btn-group-bus" onclick="switchGroupSubTab('bus')" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm">
-          🚌 遊覽車分車
+      <!-- 子分頁切換 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 mb-3 grid grid-cols-3 gap-1.5">
+        <button id="btn-sub-bus" onclick="switchGroupSub('bus')" class="py-2.5 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm">
+          🚌 遊覽車
         </button>
-        <button id="btn-group-dining" onclick="switchGroupSubTab('dining')" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+        <button id="btn-sub-dining" onclick="switchGroupSub('dining')" class="py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
           🍽️ 用餐桌次
         </button>
-        <button id="btn-group-rooms" onclick="switchGroupSubTab('rooms')" class="flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+        <button id="btn-sub-rooms" onclick="switchGroupSub('rooms')" class="py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
           🏨 住宿分房
         </button>
       </div>
 
-      <!-- 子區塊 A：遊覽車 -->
+      <!-- 子頁 4-1：遊覽車 -->
       <div id="sub-bus" class="group-sub-panel">
         <div class="flex gap-2 mb-3">
-          <button id="btn-bus-1" onclick="renderBus(1)" class="flex-1 py-2 rounded-xl font-bold text-xs border transition bg-tealLight border-tealMain text-tealMain">
-            第 1 車 (33人)
+          <button id="btn-bus-1" onclick="renderBus(1)" class="flex-1 py-2 rounded-xl text-xs font-bold border transition bg-cyan-600 text-white border-cyan-600 shadow-sm">
+            第 1 車（33 人）
           </button>
-          <button id="btn-bus-2" onclick="renderBus(2)" class="flex-1 py-2 rounded-xl font-bold text-xs border transition bg-white border-slate-200 text-slate-600">
-            第 2 車 (33人)
+          <button id="btn-bus-2" onclick="renderBus(2)" class="flex-1 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200">
+            第 2 車（33 人）
           </button>
         </div>
-        <div id="busContainer"></div>
+        <div id="busContainer" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4"></div>
       </div>
 
-      <!-- 子區塊 B：用餐桌次 -->
+      <!-- 子頁 4-2：用餐桌次 -->
       <div id="sub-dining" class="group-sub-panel hidden">
-        <div class="bg-sunLight border border-amber-200 rounded-2xl p-3 mb-3 flex items-center gap-2.5">
-          <span class="text-xl">🍽️</span>
-          <div class="text-xs text-amber-900">
-            <strong>共 7 桌 + 素食專區</strong>（賴湘陵、簡辰潔）
-          </div>
-        </div>
         <div id="diningContainer" class="space-y-3"></div>
       </div>
 
-      <!-- 子區塊 C：住宿分房 -->
+      <!-- 子頁 4-3：住宿分房 -->
       <div id="sub-rooms" class="group-sub-panel hidden">
-        <div class="bg-tealLight border border-teal-200 rounded-2xl p-3 mb-3 flex items-center justify-between gap-2">
+        <!-- 飯店資訊橫幅 -->
+        <div class="bg-tealLight border border-teal-200 rounded-2xl p-3.5 mb-3 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-xs text-tealDark">
-            <span class="text-lg">🏨</span>
+            <span class="text-xl">🏨</span>
             <div>
-              <div class="font-bold text-sm">鮪魚家族台東館</div>
-              <div class="text-[11px] text-teal-700">22 間 2人房 / 6 間 4人房</div>
+              <div class="font-bold text-sm">鮪魚家族飯店臺東館</div>
+              <div class="text-[11px] text-teal-700">22 間 2人房 / 6 間 4人房（共 28 間）</div>
             </div>
           </div>
-          <a href="https://www.google.com/maps/search/?api=1&query=%E9%AE%AA%E9%AD%9A%E5%AE%B6%E6%97%8F%E9%A3%AF%E5%BA%97+%E5%8F%B0%E6%9D%B1%E9%A4%A8" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-white text-tealMain border border-teal-200 rounded-xl text-xs font-bold shadow-sm active:scale-95 transition shrink-0">
-            📍 地圖
-          </a>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="switchTab('nearby')" class="px-2.5 py-1.5 bg-tealMain text-white rounded-xl text-xs font-bold shadow-sm active:scale-95 transition">
+              🌃 周邊
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%AE%AA%E9%AD%9A%E5%AE%B6%E6%97%8F%E9%A3%AF%E5%BA%97%E8%87%BA%E6%9D%B1%E9%A4%A8" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-white text-tealMain border border-teal-200 rounded-xl text-xs font-bold shadow-sm active:scale-95 transition">
+              📍 地圖
+            </a>
+          </div>
         </div>
+
+        <!-- 房型篩選 -->
         <div class="flex gap-1.5 mb-3">
-          <button id="btn-room-all" onclick="renderRooms('all')" class="flex-1 py-2 rounded-xl font-bold text-xs border transition bg-tealLight border-tealMain text-tealMain">
-            全部 (28間)
-          </button>
-          <button id="btn-room-2" onclick="renderRooms('2人房')" class="flex-1 py-2 rounded-xl font-bold text-xs border transition bg-white border-slate-200 text-slate-600">
-            2人房 (22間)
-          </button>
-          <button id="btn-room-4" onclick="renderRooms('4人房')" class="flex-1 py-2 rounded-xl font-bold text-xs border transition bg-white border-slate-200 text-slate-600">
-            4人房 (6間)
-          </button>
+          <button id="btn-room-all" onclick="renderRooms('all')" class="flex-1 py-2 rounded-xl text-xs font-bold border transition bg-tealMain text-white border-tealMain">全部 (28)</button>
+          <button id="btn-room-2" onclick="renderRooms('2人房')" class="flex-1 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200">2人房 (22)</button>
+          <button id="btn-room-4" onclick="renderRooms('4人房')" class="flex-1 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200">4人房 (6)</button>
         </div>
+
         <div id="roomsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
     </section>
 
+    <!-- ==================== 分頁 5：飯店周邊（鮪魚家族台東館） ==================== -->
+    <section id="tab-nearby" class="tab-panel hidden animate-fade-in">
+      <!-- 飯店位置資訊卡 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 mb-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1 text-[11px] font-bold text-tealMain bg-tealLight px-2 py-0.5 rounded-md mb-1">
+              <span>🏨</span><span>住宿地點</span>
+            </div>
+            <h2 class="text-base font-bold text-slate-800">鮪魚家族飯店臺東館</h2>
+            <p class="text-xs text-slate-500 mt-0.5">臺東市中華路一段 537 號｜089-336-360</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=%E9%AE%AA%E9%AD%9A%E5%AE%B6%E6%97%8F%E9%A3%AF%E5%BA%97%E8%87%BA%E6%9D%B1%E9%A4%A8" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-tealLight text-tealMain border border-teal-200 rounded-xl text-xs font-bold shrink-0 active:scale-95 transition">
+            📍 飯店地圖
+          </a>
+        </div>
+        <div class="mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed bg-amber-50/70 rounded-xl p-2.5 border border-amber-100">
+          🌙 <strong>晚間散步指南：</strong>飯店位於台東市中心精華區，步行 <strong>1～7 分鐘</strong>即達 7-11、好樂迪、寶雅、鐵花村與正氣路美食商圈！點擊店家右側「📍 導航」可直接開啟從飯店出發的步行路線。
+        </div>
+      </div>
+
+      <!-- 分類篩選按鈕 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 mb-3 grid grid-cols-4 gap-1">
+        <button id="btn-nearby-all" onclick="renderNearby('all')" class="py-2 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm">
+          全部
+        </button>
+        <button id="btn-nearby-shop" onclick="renderNearby('便利採買')" class="py-2 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+          🏪 採買
+        </button>
+        <button id="btn-nearby-stroll" onclick="renderNearby('逛街夜遊')" class="py-2 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+          🌃 逛街
+        </button>
+        <button id="btn-nearby-food" onclick="renderNearby('宵夜甜品')" class="py-2 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+          🍗 宵夜
+        </button>
+      </div>
+
+      <!-- 周邊店家清單容器 -->
+      <div id="nearbyContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 分頁 6：行前須知與必帶清單 ==================== -->
+    <section id="tab-notice" class="tab-panel hidden animate-fade-in space-y-3.5">
+
+      <!-- 1. 緊急聯絡人（一鍵撥號） -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+        <div class="flex items-center gap-1.5 mb-3">
+          <span class="text-lg">📞</span>
+          <h2 class="text-sm font-bold text-slate-800">領隊緊急聯絡（點擊一鍵撥號）</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="tel:0932240098" class="flex items-center justify-between p-3 rounded-xl bg-tealLight border border-teal-200 active:scale-95 transition">
+            <div>
+              <div class="text-[11px] font-bold text-tealMain">總領隊</div>
+              <div class="text-base font-bold text-slate-800">督導</div>
+              <div class="text-xs font-mono text-slate-600 mt-0.5">0932-240-098</div>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-tealMain text-white flex items-center justify-center text-lg shadow-sm shrink-0">📱</span>
+          </a>
+          <a href="tel:0919966656" class="flex items-center justify-between p-3 rounded-xl bg-cyan-50 border border-cyan-200 active:scale-95 transition">
+            <div>
+              <div class="text-[11px] font-bold text-cyan-700">領隊</div>
+              <div class="text-base font-bold text-slate-800">周彥廷</div>
+              <div class="text-xs font-mono text-slate-600 mt-0.5">0919-966-656</div>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-cyan-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">📱</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. 飯店住宿須知：環保備品大字提醒 -->
+      <div class="bg-rose-50 rounded-2xl shadow-sm border-2 border-rose-300 p-4">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">⚠️</span>
+          <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-bold">超重要提醒</span>
+          <h2 class="text-sm font-bold text-rose-800">鮪魚家族飯店臺東館・環保備品須知</h2>
+        </div>
+        <p class="text-base font-bold text-rose-700 leading-snug mb-1.5">
+          請務必「自備個人盥洗用品」！
+        </p>
+        <p class="text-xs text-rose-900/80 leading-relaxed">
+          現在全台旅宿已不主動提供一次性備品（<strong>牙刷、牙膏、梳子、刮鬍刀、浴帽</strong>等），出發前請再次確認已放入行李。若臨時忘記，飯店步行約 3 分鐘有寶雅及斜對面 7-11 可採買。
+        </p>
+      </div>
+
+      <!-- 3. 個人證件提醒 -->
+      <div class="bg-amber-50 rounded-2xl shadow-sm border border-amber-200 p-4">
+        <div class="flex items-center gap-1.5 mb-1.5">
+          <span class="text-lg">🪪</span>
+          <h2 class="text-sm font-bold text-amber-900">個人證件提醒</h2>
+        </div>
+        <p class="text-xs text-amber-900/90 leading-relaxed">
+          請務必隨身攜帶<strong>個人證件（身分證、健保卡、敬老卡...）</strong>，以備搭車驗票及飯店入住使用。
+        </p>
+      </div>
+
+      <!-- 4. 必帶物品清單（可互動勾選 + 自動記憶） -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg">🎒</span>
+            <h2 class="text-sm font-bold text-slate-800">台東行必帶物品清單</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="checklistProgressText" class="text-[11px] font-bold text-tealMain bg-tealLight px-2 py-0.5 rounded-full border border-teal-200">0 / 0</span>
+            <button type="button" onclick="resetChecklist()" class="text-[11px] text-slate-400 hover:text-rose-500 font-medium underline">重設</button>
+          </div>
+        </div>
+        <!-- 進度條 -->
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3.5">
+          <div id="checklistProgressBar" class="h-full bg-tealMain rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <!-- 勾選項目容器 -->
+        <div id="checklistContainer" class="space-y-3"></div>
+      </div>
+
+    </section>
+
   </main>
 
-  <!-- 底部固定導覽列（4 分頁，手機單手好點選） -->
+  <!-- ==================== 底部固定導覽列（6 分頁） ==================== -->
   <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-50">
-    <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
+    <div class="max-w-lg mx-auto grid grid-cols-6 h-16">
       <button onclick="switchTab('search')" id="nav-search" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-tealMain font-bold">
-        <span class="text-xl leading-none">🔍</span>
-        <span class="text-[11px]">個人查詢</span>
+        <span class="text-lg leading-none">🔍</span>
+        <span class="text-[10px]">個人查詢</span>
       </button>
       <button onclick="switchTab('train')" id="nav-train" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
-        <span class="text-xl leading-none">🚆</span>
-        <span class="text-[11px]">火車座位</span>
+        <span class="text-lg leading-none">🚆</span>
+        <span class="text-[10px]">火車座位</span>
       </button>
       <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
-        <span class="text-xl leading-none">📅</span>
-        <span class="text-[11px]">行程總覽</span>
+        <span class="text-lg leading-none">📅</span>
+        <span class="text-[10px]">行程總覽</span>
       </button>
       <button onclick="switchTab('groups')" id="nav-groups" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
-        <span class="text-xl leading-none">📋</span>
-        <span class="text-[11px]">分組總表</span>
+        <span class="text-lg leading-none">📋</span>
+        <span class="text-[10px]">分組總表</span>
+      </button>
+      <button onclick="switchTab('nearby')" id="nav-nearby" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">🌃</span>
+        <span class="text-[10px]">飯店周邊</span>
+      </button>
+      <button onclick="switchTab('notice')" id="nav-notice" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">📌</span>
+        <span class="text-[10px]">行前須知</span>
       </button>
     </div>
   </nav>
 
+  <!-- ==================== 應用程式腳本與資料 ==================== -->
   <script>
     // =========================================================================
-    // 📦 資料區 1：66 位同仁與家人完整名單（含去回程火車、遊覽車、桌次、房號）
+    // 狀態管理變數
     // =========================================================================
-    const STAFF_DATA = [
-      // --- 遊覽車 第 1 車（共 33 人）---
-      { name: "總監", aliases: ["陳柏健", "總監家人", "總監(家)"], family: 2, isVeg: false, bus: 1, table: "第 1 桌", rooms: ["715", "713"], goSeat: null, goFamily: [], backSeat: null, backFamily: [] },
-      { name: "歐良貞", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 1 桌", rooms: ["715"], goSeat: null, goFamily: [], backSeat: null, backFamily: [] },
-      { name: "督導", aliases: ["吳立泰"], family: 0, isVeg: false, bus: 1, table: "第 1 桌", rooms: ["801"], goSeat: { car: 9, seat: 43, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 49, pos: "靠窗" }, backFamily: [] },
-      { name: "林均穗", aliases: [], family: 3, isVeg: false, bus: 1, table: "第 5 桌", rooms: ["302"], goSeat: { car: 10, seat: 45, pos: "靠窗" }, goFamily: [{ car: 10, seat: 46, pos: "靠窗" }, { car: 10, seat: 47, pos: "靠走道" }, { car: 10, seat: 48, pos: "靠走道" }], backSeat: { car: 11, seat: 5, pos: "靠窗" }, backFamily: [{ car: 11, seat: 6, pos: "靠窗" }, { car: 11, seat: 7, pos: "靠走道" }, { car: 11, seat: 8, pos: "靠走道" }] },
-      { name: "梁椀雯", aliases: [], family: 2, isVeg: false, bus: 1, table: "第 5 桌", rooms: ["502"], goSeat: { car: 10, seat: 41, pos: "靠窗" }, goFamily: [{ car: 10, seat: 43, pos: "靠走道" }, { car: 10, seat: 44, pos: "靠走道" }], backSeat: { car: 11, seat: 9, pos: "靠窗" }, backFamily: [{ car: 11, seat: 10, pos: "靠窗" }, { car: 11, seat: 11, pos: "靠走道" }] },
-      { name: "師嘉瑀", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 5 桌", rooms: ["909"], goSeat: { car: 10, seat: 38, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 12, pos: "靠走道" }, backFamily: [] },
-      { name: "傅秀卿", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 5 桌", rooms: ["909"], goSeat: { car: 10, seat: 42, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 13, pos: "靠窗" }, backFamily: [] },
-      { name: "鍾季達", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 6 桌", rooms: ["907"], goSeat: { car: 10, seat: 50, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 4, pos: "靠走道" }, backFamily: [] },
-      { name: "范鈺", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 6 桌", rooms: ["602"], goSeat: { car: 10, seat: 37, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 14, pos: "靠窗" }, backFamily: [] },
-      { name: "張瑋純", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 6 桌", rooms: ["602"], goSeat: { car: 10, seat: 39, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 16, pos: "靠走道" }, backFamily: [] },
-      { name: "鄭憶萍", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 6 桌", rooms: ["602"], goSeat: { car: 10, seat: 40, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 15, pos: "靠走道" }, backFamily: [] },
-      { name: "王妍晞", aliases: [], family: 1, isVeg: false, bus: 1, table: "第 6 桌", rooms: ["815"], goSeat: { car: 10, seat: 33, pos: "靠窗" }, goFamily: [{ car: 10, seat: 35, pos: "靠走道" }], backSeat: { car: 11, seat: 17, pos: "靠窗" }, backFamily: [{ car: 11, seat: 19, pos: "靠走道" }] },
-      { name: "蘇配乾", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 6 桌", rooms: ["901"], goSeat: { car: 10, seat: 49, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 3, pos: "靠走道" }, backFamily: [] },
-      { name: "周彥廷", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 6 桌", rooms: ["901"], goSeat: { car: 10, seat: 51, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 1, pos: "靠窗" }, backFamily: [] },
-      { name: "蔣克佑", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 6 桌", rooms: ["907"], goSeat: { car: 10, seat: 52, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 2, pos: "靠窗" }, backFamily: [] },
-      { name: "卓逸卉", aliases: [], family: 0, isVeg: false, bus: 1, table: "第 7 桌", rooms: ["908"], goSeat: { car: 10, seat: 25, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 21, pos: "靠窗" }, backFamily: [] },
-      { name: "李雅惠", aliases: [], family: 1, isVeg: false, bus: 1, table: "第 7 桌", rooms: ["708"], goSeat: { car: 10, seat: 29, pos: "靠窗" }, goFamily: [{ car: 10, seat: 31, pos: "靠走道" }], backSeat: { car: 11, seat: 22, pos: "靠窗" }, backFamily: [{ car: 11, seat: 24, pos: "靠走道" }] },
-      { name: "張珈瑜", aliases: [], family: 1, isVeg: false, bus: 1, table: "第 7 桌", rooms: ["709"], goSeat: { car: 10, seat: 30, pos: "靠窗" }, goFamily: [{ car: 10, seat: 32, pos: "靠走道" }], backSeat: { car: 11, seat: 25, pos: "靠窗" }, backFamily: [{ car: 11, seat: 27, pos: "靠走道" }] },
-      { name: "洪怡婷", aliases: [], family: 1, isVeg: false, bus: 1, table: "第 7 桌", rooms: ["711"], goSeat: { car: 10, seat: 28, pos: "靠走道" }, goFamily: [{ car: 10, seat: 26, pos: "靠窗" }], backSeat: { car: 11, seat: 26, pos: "靠窗" }, backFamily: [{ car: 11, seat: 28, pos: "靠走道" }] },
-      { name: "羅筱筠", aliases: [], family: 1, isVeg: false, bus: 1, table: "第 7 桌", rooms: ["717"], goSeat: { car: 10, seat: 34, pos: "靠窗" }, goFamily: [{ car: 10, seat: 36, pos: "靠走道" }], backSeat: { car: 11, seat: 18, pos: "靠窗" }, backFamily: [{ car: 11, seat: 20, pos: "靠走道" }] },
-      { name: "簡辰潔", aliases: ["素食"], family: 0, isVeg: true, bus: 1, table: "素食專區", rooms: ["908"], goSeat: { car: 10, seat: 27, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 23, pos: "靠走道" }, backFamily: [] },
-
-      // --- 遊覽車 第 2 車（共 33 人）---
-      { name: "盧秋菊", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 1 桌", rooms: ["906"], goSeat: { car: 10, seat: 1, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 50, pos: "靠窗" }, backFamily: [] },
-      { name: "林玉芬", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 1 桌", rooms: ["906"], goSeat: { car: 10, seat: 3, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 52, pos: "靠走道" }, backFamily: [] },
-      { name: "祁貴梅", aliases: [], family: 1, isVeg: false, bus: 2, table: "第 1 桌", rooms: ["701"], goSeat: null, goFamily: [], backSeat: { car: 11, seat: 30, pos: "靠窗" }, backFamily: [{ car: 11, seat: 32, pos: "靠走道" }] },
-      { name: "高美華", aliases: [], family: 3, isVeg: false, bus: 2, table: "第 2 桌", rooms: ["802"], goSeat: { car: 9, seat: 45, pos: "靠窗" }, goFamily: [{ car: 9, seat: 46, pos: "靠窗" }, { car: 9, seat: 47, pos: "靠走道" }, { car: 9, seat: 48, pos: "靠走道" }], backSeat: { car: 11, seat: 45, pos: "靠窗" }, backFamily: [{ car: 11, seat: 46, pos: "靠窗" }, { car: 11, seat: 47, pos: "靠走道" }, { car: 11, seat: 48, pos: "靠走道" }] },
-      { name: "廖梓涵", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 2 桌", rooms: ["809"], goSeat: { car: 9, seat: 49, pos: "靠窗" }, goFamily: [], backSeat: null, backFamily: [] },
-      { name: "鍾存貞", aliases: [], family: 1, isVeg: false, bus: 2, table: "第 2 桌", rooms: ["806"], goSeat: { car: 9, seat: 52, pos: "靠走道" }, goFamily: [{ car: 9, seat: 50, pos: "靠窗" }], backSeat: null, backFamily: [] },
-      { name: "顧晶云", aliases: [], family: 1, isVeg: false, bus: 2, table: "第 2 桌", rooms: ["808"], goSeat: { car: 10, seat: 21, pos: "靠窗" }, goFamily: [{ car: 10, seat: 23, pos: "靠走道" }], backSeat: { car: 11, seat: 29, pos: "靠窗" }, backFamily: [{ car: 11, seat: 31, pos: "靠走道" }] },
-      { name: "李桂玉", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 3 桌", rooms: ["807"], goSeat: { car: 10, seat: 13, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 33, pos: "靠窗" }, backFamily: [] },
-      { name: "施金廷", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 3 桌", rooms: ["807"], goSeat: { car: 10, seat: 15, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 34, pos: "靠窗" }, backFamily: [] },
-      { name: "楊淳雅", aliases: [], family: 2, isVeg: false, bus: 2, table: "第 3 桌", rooms: ["702", "811"], goSeat: { car: 10, seat: 20, pos: "靠走道" }, goFamily: [{ car: 10, seat: 17, pos: "靠窗" }, { car: 10, seat: 19, pos: "靠走道" }], backSeat: { car: 11, seat: 37, pos: "靠窗" }, backFamily: [{ car: 11, seat: 38, pos: "靠窗" }, { car: 11, seat: 40, pos: "靠走道" }] },
-      { name: "蕭家瑀", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 3 桌", rooms: ["702"], goSeat: { car: 10, seat: 14, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 35, pos: "靠走道" }, backFamily: [] },
-      { name: "晏嘉均", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 3 桌", rooms: ["702"], goSeat: { car: 10, seat: 18, pos: "靠窗" }, goFamily: [], backSeat: { car: 11, seat: 36, pos: "靠走道" }, backFamily: [] },
-      { name: "黃聲娣", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 3 桌", rooms: ["702"], goSeat: { car: 10, seat: 16, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 39, pos: "靠走道" }, backFamily: [] },
-      { name: "李雪榕", aliases: [], family: 1, isVeg: false, bus: 2, table: "第 3 桌", rooms: ["813"], goSeat: { car: 10, seat: 22, pos: "靠窗" }, goFamily: [{ car: 10, seat: 24, pos: "靠走道" }], backSeat: { car: 11, seat: 41, pos: "靠窗" }, backFamily: [{ car: 11, seat: 43, pos: "靠走道" }] },
-      { name: "林靜慧", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 4 桌", rooms: ["202"], goSeat: { car: 10, seat: 5, pos: "靠窗" }, goFamily: [], backSeat: { car: 12, seat: 1, pos: "靠窗" }, backFamily: [] },
-      { name: "洪雯陵", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 4 桌", rooms: ["202"], goSeat: { car: 10, seat: 7, pos: "靠走道" }, goFamily: [], backSeat: { car: 12, seat: 2, pos: "靠窗" }, backFamily: [] },
-      { name: "廖珮君", aliases: [], family: 2, isVeg: false, bus: 2, table: "第 4 桌", rooms: ["817"], goSeat: { car: 10, seat: 2, pos: "靠窗" }, goFamily: [{ car: 10, seat: 4, pos: "靠走道" }, { car: 10, seat: 6, pos: "靠窗" }], backSeat: { car: 12, seat: 6, pos: "靠窗" }, backFamily: [{ car: 12, seat: 8, pos: "靠走道" }, { car: 12, seat: 11, pos: "靠走道" }] },
-      { name: "吳家怡", aliases: [], family: 1, isVeg: false, bus: 2, table: "第 4 桌", rooms: ["818"], goSeat: { car: 10, seat: 12, pos: "靠走道" }, goFamily: [{ car: 10, seat: 10, pos: "靠窗" }], backSeat: { car: 12, seat: 5, pos: "靠窗" }, backFamily: [{ car: 12, seat: 7, pos: "靠走道" }] },
-      { name: "潘亞絹", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 4 桌", rooms: ["202"], goSeat: { car: 10, seat: 9, pos: "靠窗" }, goFamily: [], backSeat: { car: 12, seat: 3, pos: "靠走道" }, backFamily: [] },
-      { name: "王靖婷", aliases: [], family: 0, isVeg: false, bus: 2, table: "第 4 桌", rooms: ["202"], goSeat: { car: 10, seat: 11, pos: "靠走道" }, goFamily: [], backSeat: { car: 12, seat: 4, pos: "靠走道" }, backFamily: [] },
-      { name: "賴湘陵", aliases: ["素食"], family: 0, isVeg: true, bus: 2, table: "素食專區", rooms: ["809"], goSeat: { car: 9, seat: 51, pos: "靠走道" }, goFamily: [], backSeat: { car: 11, seat: 42, pos: "靠窗" }, backFamily: [] }
-    ];
+    let currentTrainDir = 'go';
+    let currentDayIdx = 0;
+    let currentGroupSub = 'bus';
+    let currentBusNum = 1;
+    let currentRoomFilter = 'all';
+    let currentNearbyFilter = 'all';
 
     // =========================================================================
-    // 📦 資料區 2：住宿分房資料（鮪魚家族台東館｜共 28 間）
+    // 1. 台東 3 日天氣預報資料（含即時 API 備援）
     // =========================================================================
-    const ROOMS_DATA = [
-      // 4人房（6間）
-      { room: "202", type: "4人房", members: ["林靜慧", "洪雯陵", "潘亞絹", "王靖婷"], note: "" },
-      { room: "302", type: "4人房", members: ["林均穗"], note: "含 3 位家人" },
-      { room: "502", type: "4人房", members: ["梁椀雯"], note: "含 2 位家人" },
-      { room: "602", type: "4人房", members: ["范鈺", "張瑋純", "鄭憶萍"], note: "" },
-      { room: "702", type: "4人房", members: ["蕭家瑀", "晏嘉均", "黃聲娣", "楊淳雅"], note: "" },
-      { room: "802", type: "4人房", members: ["高美華"], note: "含 3 位家人" },
-
-      // 2人房（7樓：7間）
-      { room: "701", type: "2人房", members: ["祁貴梅"], note: "含 1 位家人" },
-      { room: "708", type: "2人房", members: ["李雅惠"], note: "含 1 位家人" },
-      { room: "709", type: "2人房", members: ["張珈瑜"], note: "含 1 位家人" },
-      { room: "711", type: "2人房", members: ["洪怡婷"], note: "含 1 位家人" },
-      { room: "713", type: "2人房", members: ["總監(家)"], note: "總監家人房 (2位)" },
-      { room: "715", type: "2人房", members: ["總監", "歐良貞"], note: "" },
-      { room: "717", type: "2人房", members: ["羅筱筠"], note: "含 1 位家人" },
-
-      // 2人房（8樓：10間）
-      { room: "801", type: "2人房", members: ["督導"], note: "單人入住" },
-      { room: "806", type: "2人房", members: ["鍾存貞"], note: "含 1 位家人" },
-      { room: "807", type: "2人房", members: ["李桂玉", "施金廷"], note: "" },
-      { room: "808", type: "2人房", members: ["顧晶云"], note: "含 1 位家人" },
-      { room: "809", type: "2人房", members: ["廖梓涵", "賴湘陵"], note: "" },
-      { room: "811", type: "2人房", members: ["楊淳雅(家)"], note: "楊淳雅家人房 (2位)" },
-      { room: "813", type: "2人房", members: ["李雪榕"], note: "含 1 位家人" },
-      { room: "815", type: "2人房", members: ["王妍晞"], note: "含 1 位家人" },
-      { room: "817", type: "2人房", members: ["廖珮君"], note: "含 2 位家人" },
-      { room: "818", type: "2人房", members: ["吳家怡"], note: "含 1 位家人" },
-
-      // 2人房（9樓：5間）
-      { room: "901", type: "2人房", members: ["周彥廷", "蘇配乾"], note: "" },
-      { room: "906", type: "2人房", members: ["盧秋菊", "林玉芬"], note: "" },
-      { room: "907", type: "2人房", members: ["鍾季達", "蔣克佑"], note: "" },
-      { room: "908", type: "2人房", members: ["卓逸卉", "簡辰潔"], note: "" },
-      { room: "909", type: "2人房", members: ["師嘉瑀", "傅秀卿"], note: "" }
-    ];
-
-    // =========================================================================
-    // 📦 資料區 3：每日行程資料（含分類標籤與 Google Maps 導航關鍵字）
-    // =========================================================================
-    const ITINERARY_DATA = [
-      {
-        dayTitle: "Day 1｜12/25 (五) 縱谷漫遊・前進台東",
-        events: [
-          { time: "07:40", title: "自行前往松山火車站", category: "交通", note: "請提早抵達月台，依車廂（9車 / 10車）排隊候車", mapQuery: "松山火車站", highlight: true },
-          { time: "08:02–11:54", title: "搭乘 (台鐵 410 次) 松山 → 池上", category: "交通", note: "訂單單號 B000753816｜請依個人查詢之座位入座", mapQuery: "池上火車站", highlight: true },
-          { time: "12:00–13:00", title: "(午餐) 米舖客家小館", category: "餐飲", note: "依個人查詢之桌次入座，素食同仁請至素食專區", mapQuery: "台東 米舖客家小館", highlight: false },
-          { time: "13:20–15:00", title: "伯朗大道 (電動車)", category: "景點", note: "池上稻田漫遊，請注意防曬與行車安全", mapQuery: "台東 伯朗大道", highlight: false },
-          { time: "16:00–17:00", title: "初鹿牧場", category: "景點", note: "草原散步、品嚐鮮乳與牧場體驗", mapQuery: "台東 初鹿牧場", highlight: false },
-          { time: "17:00–18:30", title: "(晚餐) 台東原生植物園", category: "餐飲", note: "依個人查詢之桌次入座，素食同仁請至素食專區", mapQuery: "台東原生應用植物園", highlight: false },
-          { time: "19:00", title: "入住飯店 (鮪魚家族台東館)", category: "住宿", note: "依個人查詢之房號領取房卡入住休息", mapQuery: "鮪魚家族飯店 台東館", highlight: true }
-        ]
-      },
-      {
-        dayTitle: "Day 2｜12/26 (六) 東海岸山海巡禮",
-        events: [
-          { time: "08:30", title: "飯店出發", category: "交通", note: "請於鮪魚家族台東館大廳集合，依遊覽車第 1 / 2 車上車", mapQuery: "鮪魚家族飯店 台東館", highlight: true },
-          { time: "09:00–09:30", title: "水往上流遊憩區", category: "景點", note: "東海岸奇觀拍照停留", mapQuery: "台東 水往上流遊憩區", highlight: false },
-          { time: "10:20–11:20", title: "三仙台", category: "景點", note: "跨海步橋與礫灘海景漫步", mapQuery: "台東 三仙台", highlight: false },
-          { time: "11:30–13:00", title: "(午餐) 成功漁港", category: "餐飲", note: "依個人查詢之桌次入座，品嚐新鮮海味", mapQuery: "台東 成功漁港", highlight: false },
-          { time: "13:20–14:30", title: "都歷遊客中心 & 阿美族民俗中心 (14:00 演出)", category: "景點", note: "請準時於 14:00 就座欣賞精彩文化演出", mapQuery: "台東 都歷遊客中心 阿美族民俗中心", highlight: true },
-          { time: "15:50–17:00", title: "台東史前博物館", category: "景點", note: "國立臺灣史前文化博物館參觀", mapQuery: "國立臺灣史前文化博物館", highlight: false },
-          { time: "17:30–18:30", title: "(晚餐) 原始部落山地美食", category: "餐飲", note: "依個人查詢之桌次入座，素食同仁請至素食專區", mapQuery: "台東 原始部落山地美食", highlight: false },
-          { time: "19:00–20:00", title: "夜市", category: "景點", note: "台東觀光夜市自由逛街品嚐在地小吃", mapQuery: "台東觀光夜市", highlight: false }
-        ]
-      },
-      {
-        dayTitle: "Day 3｜12/27 (日) 南迴風光・滿載而歸",
-        events: [
-          { time: "08:30", title: "飯店出發", category: "交通", note: "請提前辦理退房、歸還房卡並將行李放上遊覽車", mapQuery: "鮪魚家族飯店 台東館", highlight: true },
-          { time: "09:10–10:10", title: "多良車站", category: "景點", note: "全臺最美海景車站拍照留念", mapQuery: "台東 多良車站", highlight: false },
-          { time: "10:20–11:20", title: "大武生態教育館", category: "景點", note: "南迴生態與自然環境導覽", mapQuery: "台東 大武生態教育館", highlight: false },
-          { time: "12:00–13:00", title: "(午餐) 知本", category: "餐飲", note: "依個人查詢之桌次入座", mapQuery: "台東 知本", highlight: false },
-          { time: "13:20–14:00", title: "台東大學", category: "景點", note: "探訪著名金字塔綠建築圖書館與校園風光", mapQuery: "國立臺東大學 圖書資訊館", highlight: false },
-          { time: "14:20–14:40", title: "阿美釋迦麻糬館 (購買伴手禮)", category: "景點", note: "採買台東特色名產與伴手禮", mapQuery: "台東 阿美釋迦麻糬館", highlight: false },
-          { time: "15:25–19:47", title: "搭乘 (台鐵 427 次) 台東 → 松山", category: "交通", note: "訂單單號 A000753670｜11車 / 12車，祝旅途愉快！", mapQuery: "臺東火車站", highlight: true }
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 📦 資料區 4：台東 3 日天氣預報（內建最新參考值，開啟網頁後會自動即時更新）
-    // =========================================================================
-    let currentItineraryDay = 0;
-    let weatherStatusText = "行前預報參考";
-
     const WEATHER_DATA = [
       {
-        date: "2026-12-25",
-        label: "12/25 (五)",
-        icon: "⛅",
-        desc: "多雲偶陣雨",
-        tempMin: 18,
-        tempMax: 24,
-        rainProb: 35,
-        tip: "鋒面通過，白天仍算舒適但偶有短暫雨，伯朗大道騎車建議採洋蔥式穿搭並隨身攜帶摺疊傘或輕便雨衣。"
+        date: '2026-12-25',
+        label: '12/25 (五)',
+        dayTitle: 'Day 1',
+        icon: '🌦️',
+        desc: '陰時多雲偶陣雨',
+        min: 18,
+        max: 23,
+        pop: 50,
+        tip: '鋒面通過偶有短暫雨，伯朗大道與初鹿牧場建議攜帶輕便摺疊傘與薄風衣。'
       },
       {
-        date: "2026-12-26",
-        label: "12/26 (六)",
-        icon: "🌥️",
-        desc: "陰時多雲偏涼",
-        tempMin: 15,
-        tempMax: 19,
-        rainProb: 30,
-        tip: "強冷空氣南下、愈晚愈冷！三仙台與東海岸海風較強，體感溫度偏低，請務必攜帶防風保暖厚外套。"
+        date: '2026-12-26',
+        label: '12/26 (六)',
+        dayTitle: 'Day 2',
+        icon: '☁️',
+        desc: '多雲轉涼・風大',
+        min: 15,
+        max: 20,
+        pop: 20,
+        tip: '冷空氣南下，三仙台與東海岸海風較強，請穿防風厚外套並配戴帽子或圍巾。'
       },
       {
-        date: "2026-12-27",
-        label: "12/27 (日)",
-        icon: "☁️",
-        desc: "陰時多雲轉乾冷",
-        tempMin: 13,
-        tempMax: 18,
-        rainProb: 20,
-        tip: "早晚偏冷（低溫約 13–15°C），多良車站海風明顯，建議戴帽子或圍巾防風保暖，回程台北氣溫更低請備妥外套。"
+        date: '2026-12-27',
+        label: '12/27 (日)',
+        dayTitle: 'Day 3',
+        icon: '⛅',
+        desc: '多雲時晴・偏冷',
+        min: 14,
+        max: 20,
+        pop: 10,
+        tip: '清晨偏冷、白天轉乾冷，多良車站海風大，建議洋蔥式穿搭與好走運動鞋。'
       }
     ];
 
-    // 將 Open-Meteo WMO 天氣代碼轉成圖示與中文描述
-    function mapWmoCode(code) {
-      if (code === 0) return { icon: "☀️", desc: "晴朗" };
-      if (code === 1 || code === 2) return { icon: "⛅", desc: "晴時多雲" };
-      if (code === 3) return { icon: "☁️", desc: "陰天多雲" };
-      if (code === 45 || code === 48) return { icon: "🌫️", desc: "起霧" };
-      if ([51, 53, 55, 80].includes(code)) return { icon: "🌦️", desc: "偶有短暫雨" };
-      if ([61, 63, 65, 81, 82].includes(code)) return { icon: "🌧️", desc: "陰有雨" };
-      if ([95, 96, 99].includes(code)) return { icon: "⛈️", desc: "雷陣雨" };
-      return { icon: "🌥️", desc: "陰時多雲" };
+    // =========================================================================
+    // 2. 66 位同仁與同行家人完整名單（名稱已統一為 督導 / 總監 / 家人）
+    // =========================================================================
+    const STAFF_DATA = [
+      {
+        name: '鍾季達', bus: 1, dining: '第 6 桌', room: '907',
+        goSeat: '10車 50號(靠窗)', backSeat: '11車 4號(靠走道)', families: []
+      },
+      {
+        name: '范鈺', bus: 1, dining: '第 6 桌', room: '602',
+        goSeat: '10車 37號(靠窗)', backSeat: '11車 14號(靠窗)', families: []
+      },
+      {
+        name: '張瑋純', bus: 1, dining: '第 6 桌', room: '602',
+        goSeat: '10車 39號(靠走道)', backSeat: '11車 16號(靠走道)', families: []
+      },
+      {
+        name: '鄭憶萍', bus: 1, dining: '第 6 桌', room: '602',
+        goSeat: '10車 40號(靠走道)', backSeat: '11車 15號(靠走道)', families: []
+      },
+      {
+        name: '王妍晞', bus: 1, dining: '第 6 桌', room: '815',
+        goSeat: '10車 33號(靠窗)', backSeat: '11車 17號(靠窗)',
+        families: [
+          { name: '王妍晞家人', bus: 1, dining: '第 6 桌', room: '815', goSeat: '10車 35號(靠走道)', backSeat: '11車 19號(靠走道)' }
+        ]
+      },
+      {
+        name: '卓逸卉', bus: 1, dining: '第 7 桌', room: '908',
+        goSeat: '10車 25號(靠窗)', backSeat: '11車 21號(靠窗)', families: []
+      },
+      {
+        name: '李雅惠', bus: 1, dining: '第 7 桌', room: '708',
+        goSeat: '10車 29號(靠窗)', backSeat: '11車 22號(靠窗)',
+        families: [
+          { name: '李雅惠家人', bus: 1, dining: '第 7 桌', room: '708', goSeat: '10車 31號(靠走道)', backSeat: '11車 24號(靠走道)' }
+        ]
+      },
+      {
+        name: '簡辰潔', bus: 1, dining: '素食桌', room: '908', isVeg: true,
+        goSeat: '10車 27號(靠走道)', backSeat: '11車 23號(靠走道)', families: []
+      },
+      {
+        name: '張珈瑜', bus: 1, dining: '第 7 桌', room: '709',
+        goSeat: '10車 30號(靠窗)', backSeat: '11車 25號(靠窗)',
+        families: [
+          { name: '張珈瑜家人', bus: 1, dining: '第 7 桌', room: '709', goSeat: '10車 32號(靠走道)', backSeat: '11車 27號(靠走道)' }
+        ]
+      },
+      {
+        name: '洪怡婷', bus: 1, dining: '第 7 桌', room: '711',
+        goSeat: '10車 28號(靠走道)', backSeat: '11車 26號(靠窗)',
+        families: [
+          { name: '洪怡婷家人', bus: 1, dining: '第 7 桌', room: '711', goSeat: '10車 26號(靠窗)', backSeat: '11車 28號(靠走道)' }
+        ]
+      },
+      {
+        name: '蘇配乾', bus: 1, dining: '第 6 桌', room: '901',
+        goSeat: '10車 49號(靠窗)', backSeat: '11車 3號(靠走道)', families: []
+      },
+      {
+        name: '林均穗', bus: 1, dining: '第 5 桌', room: '302',
+        goSeat: '10車 45號(靠窗)', backSeat: '11車 5號(靠窗)',
+        families: [
+          { name: '林均穗家人 1', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 47號(靠走道)', backSeat: '11車 7號(靠走道)' },
+          { name: '林均穗家人 2', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 48號(靠走道)', backSeat: '11車 8號(靠走道)' },
+          { name: '林均穗家人 3', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 46號(靠窗)', backSeat: '11車 6號(靠窗)' }
+        ]
+      },
+      {
+        name: '梁椀雯', bus: 1, dining: '第 5 桌', room: '502',
+        goSeat: '10車 41號(靠窗)', backSeat: '11車 9號(靠窗)',
+        families: [
+          { name: '梁椀雯家人 1', bus: 1, dining: '第 5 桌', room: '502', goSeat: '10車 43號(靠走道)', backSeat: '11車 11號(靠走道)' },
+          { name: '梁椀雯家人 2', bus: 1, dining: '第 5 桌', room: '502', goSeat: '10車 44號(靠走道)', backSeat: '11車 10號(靠窗)' }
+        ]
+      },
+      {
+        name: '蔣克佑', bus: 1, dining: '第 6 桌', room: '907',
+        goSeat: '10車 52號(靠走道)', backSeat: '11車 2號(靠窗)', families: []
+      },
+      {
+        name: '師嘉瑀', bus: 1, dining: '第 5 桌', room: '909',
+        goSeat: '10車 38號(靠窗)', backSeat: '11車 12號(靠走道)', families: []
+      },
+      {
+        name: '傅秀卿', bus: 1, dining: '第 5 桌', room: '909',
+        goSeat: '10車 42號(靠窗)', backSeat: '11車 13號(靠窗)', families: []
+      },
+      {
+        name: '周彥廷', bus: 1, dining: '第 6 桌', room: '901',
+        goSeat: '10車 51號(靠走道)', backSeat: '11車 1號(靠窗)', families: []
+      },
+      {
+        name: '羅筱筠', bus: 1, dining: '第 7 桌', room: '717',
+        goSeat: '10車 34號(靠窗)', backSeat: '11車 18號(靠窗)',
+        families: [
+          { name: '羅筱筠家人', bus: 1, dining: '第 7 桌', room: '717', goSeat: '10車 36號(靠走道)', backSeat: '11車 20號(靠走道)' }
+        ]
+      },
+      {
+        name: '總監', aliases: ['陳柏健'], bus: 1, dining: '第 1 桌', room: '715',
+        goSeat: '未列於團票名單', backSeat: '未列於團票名單',
+        families: [
+          { name: '總監家人 1', bus: 1, dining: '第 1 桌', room: '713', goSeat: '未列於團票名單', backSeat: '未列於團票名單' },
+          { name: '總監家人 2', bus: 1, dining: '第 1 桌', room: '713', goSeat: '未列於團票名單', backSeat: '未列於團票名單' }
+        ]
+      },
+      {
+        name: '歐良貞', bus: 1, dining: '第 1 桌', room: '715',
+        goSeat: '未列於團票名單', backSeat: '未列於團票名單', families: []
+      },
+      {
+        name: '督導', aliases: ['吳立泰'], bus: 1, dining: '第 1 桌', room: '801',
+        goSeat: '9車 43號(靠走道)', backSeat: '11車 49號(靠窗)', families: []
+      },
+      {
+        name: '林靜慧', bus: 2, dining: '第 4 桌', room: '202',
+        goSeat: '10車 5號(靠窗)', backSeat: '12車 1號(靠窗)', families: []
+      },
+      {
+        name: '洪雯陵', bus: 2, dining: '第 4 桌', room: '202',
+        goSeat: '10車 7號(靠走道)', backSeat: '12車 2號(靠窗)', families: []
+      },
+      {
+        name: '廖珮君', bus: 2, dining: '第 4 桌', room: '817',
+        goSeat: '10車 2號(靠窗)', backSeat: '12車 6號(靠窗)',
+        families: [
+          { name: '廖珮君家人 1', bus: 2, dining: '第 4 桌', room: '817', goSeat: '10車 4號(靠走道)', backSeat: '12車 8號(靠走道)' },
+          { name: '廖珮君家人 2', bus: 2, dining: '第 4 桌', room: '817', goSeat: '10車 6號(靠窗)', backSeat: '12車 11號(靠走道)' }
+        ]
+      },
+      {
+        name: '吳家怡', bus: 2, dining: '第 4 桌', room: '818',
+        goSeat: '10車 12號(靠走道)', backSeat: '12車 5號(靠窗)',
+        families: [
+          { name: '吳家怡家人', bus: 2, dining: '第 4 桌', room: '818', goSeat: '10車 10號(靠窗)', backSeat: '12車 7號(靠走道)' }
+        ]
+      },
+      {
+        name: '潘亞絹', bus: 2, dining: '第 4 桌', room: '202',
+        goSeat: '10車 9號(靠窗)', backSeat: '12車 3號(靠走道)', families: []
+      },
+      {
+        name: '王靖婷', bus: 2, dining: '第 4 桌', room: '202',
+        goSeat: '10車 11號(靠走道)', backSeat: '12車 4號(靠走道)', families: []
+      },
+      {
+        name: '顧晶云', bus: 2, dining: '第 2 桌', room: '808',
+        goSeat: '10車 21號(靠窗)', backSeat: '11車 29號(靠窗)',
+        families: [
+          { name: '顧晶云家人', bus: 2, dining: '第 2 桌', room: '808', goSeat: '10車 23號(靠走道)', backSeat: '11車 31號(靠走道)' }
+        ]
+      },
+      {
+        name: '李桂玉', bus: 2, dining: '第 3 桌', room: '807',
+        goSeat: '10車 13號(靠窗)', backSeat: '11車 33號(靠窗)', families: []
+      },
+      {
+        name: '施金廷', bus: 2, dining: '第 3 桌', room: '807',
+        goSeat: '10車 15號(靠走道)', backSeat: '11車 34號(靠窗)', families: []
+      },
+      {
+        name: '楊淳雅', bus: 2, dining: '第 3 桌', room: '702',
+        goSeat: '10車 20號(靠走道)', backSeat: '11車 37號(靠窗)',
+        families: [
+          { name: '楊淳雅家人 1', bus: 2, dining: '第 3 桌', room: '811', goSeat: '10車 17號(靠窗)', backSeat: '11車 38號(靠窗)' },
+          { name: '楊淳雅家人 2', bus: 2, dining: '第 3 桌', room: '811', goSeat: '10車 19號(靠走道)', backSeat: '11車 40號(靠走道)' }
+        ]
+      },
+      {
+        name: '蕭家瑀', bus: 2, dining: '第 3 桌', room: '702',
+        goSeat: '10車 14號(靠窗)', backSeat: '11車 35號(靠走道)', families: []
+      },
+      {
+        name: '晏嘉均', bus: 2, dining: '第 3 桌', room: '702',
+        goSeat: '10車 18號(靠窗)', backSeat: '11車 36號(靠走道)', families: []
+      },
+      {
+        name: '黃聲娣', bus: 2, dining: '第 3 桌', room: '702',
+        goSeat: '10車 16號(靠走道)', backSeat: '11車 39號(靠走道)', families: []
+      },
+      {
+        name: '李雪榕', bus: 2, dining: '第 3 桌', room: '813',
+        goSeat: '10車 22號(靠窗)', backSeat: '11車 41號(靠窗)',
+        families: [
+          { name: '李雪榕家人', bus: 2, dining: '第 3 桌', room: '813', goSeat: '10車 24號(靠走道)', backSeat: '11車 43號(靠走道)' }
+        ]
+      },
+      {
+        name: '鍾存貞', bus: 2, dining: '第 2 桌', room: '806',
+        goSeat: '9車 52號(靠走道)', backSeat: '未列於團票名單',
+        families: [
+          { name: '鍾存貞家人', bus: 2, dining: '第 2 桌', room: '806', goSeat: '9車 50號(靠窗)', backSeat: '未列於團票名單' }
+        ]
+      },
+      {
+        name: '高美華', bus: 2, dining: '第 2 桌', room: '802',
+        goSeat: '9車 45號(靠窗)', backSeat: '11車 45號(靠窗)',
+        families: [
+          { name: '高美華家人 1', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 47號(靠走道)', backSeat: '11車 47號(靠走道)' },
+          { name: '高美華家人 2', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 48號(靠走道)', backSeat: '11車 48號(靠走道)' },
+          { name: '高美華家人 3', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 46號(靠窗)', backSeat: '11車 46號(靠窗)' }
+        ]
+      },
+      {
+        name: '廖梓涵', bus: 2, dining: '第 2 桌', room: '809',
+        goSeat: '9車 49號(靠窗)', backSeat: '未列於團票名單', families: []
+      },
+      {
+        name: '賴湘陵', bus: 2, dining: '素食桌', room: '809', isVeg: true,
+        goSeat: '9車 51號(靠走道)', backSeat: '11車 42號(靠窗)', families: []
+      },
+      {
+        name: '盧秋菊', bus: 2, dining: '第 1 桌', room: '906',
+        goSeat: '10車 1號(靠窗)', backSeat: '11車 50號(靠窗)', families: []
+      },
+      {
+        name: '林玉芬', bus: 2, dining: '第 1 桌', room: '906',
+        goSeat: '10車 3號(靠走道)', backSeat: '11車 52號(靠走道)', families: []
+      },
+      {
+        name: '祁貴梅', bus: 2, dining: '第 1 桌', room: '701',
+        goSeat: '未列於團票名單', backSeat: '11車 30號(靠窗)',
+        families: [
+          { name: '祁貴梅家人', bus: 2, dining: '第 1 桌', room: '701', goSeat: '未列於團票名單', backSeat: '11車 32號(靠走道)' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 住宿分房資料（鮪魚家族飯店臺東館｜28 間房）
+    // =========================================================================
+    const ROOMS_DATA = [
+      { room: '701', type: '2人房', members: ['祁貴梅', '祁貴梅家人'] },
+      { room: '708', type: '2人房', members: ['李雅惠', '李雅惠家人'] },
+      { room: '709', type: '2人房', members: ['張珈瑜', '張珈瑜家人'] },
+      { room: '711', type: '2人房', members: ['洪怡婷', '洪怡婷家人'] },
+      { room: '713', type: '2人房', members: ['總監家人 1', '總監家人 2'], note: '總監家人房' },
+      { room: '715', type: '2人房', members: ['總監', '歐良貞'] },
+      { room: '717', type: '2人房', members: ['羅筱筠', '羅筱筠家人'] },
+      { room: '801', type: '2人房', members: ['督導'], note: '單人入住' },
+      { room: '806', type: '2人房', members: ['鍾存貞', '鍾存貞家人'] },
+      { room: '807', type: '2人房', members: ['李桂玉', '施金廷'] },
+      { room: '808', type: '2人房', members: ['顧晶云', '顧晶云家人'] },
+      { room: '809', type: '2人房', members: ['廖梓涵', '賴湘陵'] },
+      { room: '811', type: '2人房', members: ['楊淳雅家人 1', '楊淳雅家人 2'], note: '楊淳雅家人房' },
+      { room: '813', type: '2人房', members: ['李雪榕', '李雪榕家人'] },
+      { room: '815', type: '2人房', members: ['王妍晞', '王妍晞家人'] },
+      { room: '817', type: '2人房', members: ['廖珮君', '廖珮君家人 1', '廖珮君家人 2'], note: '含幼童同行' },
+      { room: '818', type: '2人房', members: ['吳家怡', '吳家怡家人'] },
+      { room: '901', type: '2人房', members: ['周彥廷', '蘇配乾'] },
+      { room: '906', type: '2人房', members: ['盧秋菊', '林玉芬'] },
+      { room: '907', type: '2人房', members: ['鍾季達', '蔣克佑'] },
+      { room: '908', type: '2人房', members: ['卓逸卉', '簡辰潔'] },
+      { room: '909', type: '2人房', members: ['師嘉瑀', '傅秀卿'] },
+      { room: '202', type: '4人房', members: ['林靜慧', '洪雯陵', '潘亞絹', '王靖婷'] },
+      { room: '302', type: '4人房', members: ['林均穗', '林均穗家人 1', '林均穗家人 2', '林均穗家人 3'] },
+      { room: '502', type: '4人房', members: ['梁椀雯', '梁椀雯家人 1', '梁椀雯家人 2'] },
+      { room: '602', type: '4人房', members: ['范鈺', '張瑋純', '鄭憶萍'] },
+      { room: '702', type: '4人房', members: ['蕭家瑀', '晏嘉均', '黃聲娣', '楊淳雅'] },
+      { room: '802', type: '4人房', members: ['高美華', '高美華家人 1', '高美華家人 2', '高美華家人 3'] }
+    ];
+
+    // =========================================================================
+    // 4. 三天兩夜完整行程資料
+    // =========================================================================
+    const ITINERARY_DATA = [
+      // Day 1: 12/25 (五)
+      [
+        { time: '07:40', type: '交通', title: '自行前往松山火車站', note: '請預留時間領票與購買早餐；請攜帶個人證件（身分證、健保卡、敬老卡...）。', mapQuery: '松山車站' },
+        { time: '08:02-11:54', type: '交通', title: '搭乘台鐵 410 次（松山 → 池上）', note: '訂單號 B000753816（9車 / 10車），車程約 3 小時 52 分。', mapQuery: '池上車站' },
+        { time: '12:00-13:00', type: '餐飲', title: '午餐｜米舖客家小館', note: '依分組桌次入座（素食同仁請至素食專區）。', mapQuery: '台東池上 米舖客家小館' },
+        { time: '13:20-15:00', type: '景點', title: '伯朗大道（電動車漫遊）', note: '田園風光與金城武樹拍照打卡，請留意行車安全與防風。', mapQuery: '台東池上 伯朗大道' },
+        { time: '16:00-17:00', type: '景點', title: '初鹿牧場', note: '餵食乳牛、品嚐鮮奶霜淇淋與草原散步。', mapQuery: '台東 初鹿牧場' },
+        { time: '17:00-18:30', type: '餐飲', title: '晚餐｜台東原生應用植物園', note: '享用健康養生汆燙鍋與在地藥草料理。', mapQuery: '台東原生應用植物園' },
+        { time: '19:00', type: '住宿', title: '入住鮪魚家族飯店臺東館', note: '請記得自備個人盥洗用品；晚間可點選「飯店周邊」逛街吃宵夜！', mapQuery: '鮪魚家族飯店臺東館' }
+      ],
+      // Day 2: 12/26 (六)
+      [
+        { time: '08:30', type: '交通', title: '飯店大廳集合出發', note: '請依遊覽車第 1 車 / 第 2 車準時上車，東海岸風大記得帶防風外套。', mapQuery: '鮪魚家族飯店臺東館' },
+        { time: '09:00-09:30', type: '景點', title: '水往上流遊憩區', note: '奇特地形視覺奇觀，輕鬆散步拍照。', mapQuery: '台東 水往上流遊憩區' },
+        { time: '10:20-11:20', type: '景點', title: '三仙台風景區', note: '八拱跨海步橋與太平洋海景，海風強勁請注意保暖。', mapQuery: '台東 三仙台' },
+        { time: '11:30-13:00', type: '餐飲', title: '午餐｜成功漁港海鮮料理', note: '品嚐東海岸新鮮漁獲，依桌次入座。', mapQuery: '台東 成功漁港' },
+        { time: '13:20-14:30', type: '景點', title: '都歷遊客中心 & 阿美族民俗中心', note: '14:00 準時欣賞精彩阿美族傳統歌舞演出！', mapQuery: '阿美族民俗中心' },
+        { time: '15:50-17:00', type: '景點', title: '國立臺灣史前文化博物館', note: '探索台灣史前文物與南島文化展廳。', mapQuery: '國立臺灣史前文化博物館' },
+        { time: '17:30-18:30', type: '餐飲', title: '晚餐｜原始部落山地美食', note: '品嚐桶仔雞、烤魚等原住民風味合菜。', mapQuery: '台東 原始部落山地美食' },
+        { time: '19:00-20:00', type: '景點', title: '台東觀光夜市自由逛街', note: '正氣路美食一條街，逛完返回鮪魚家族飯店休息。', mapQuery: '臺東觀光夜市' }
+      ],
+      // Day 3: 12/27 (日)
+      [
+        { time: '08:30', type: '交通', title: '飯店退房集合出發', note: '請檢查房內個人物品並繳回房卡，將大件行李放上遊覽車。', mapQuery: '鮪魚家族飯店臺東館' },
+        { time: '09:10-10:10', type: '景點', title: '多良車站', note: '全台灣最美海景車站，觀賞火車穿越太平洋山海同框。', mapQuery: '台東 多良車站' },
+        { time: '10:20-11:20', type: '景點', title: '大武生態教育館', note: '認識南迴海岸與台灣油杉自然生態。', mapQuery: '台東 大武山自然保留區生態教育館' },
+        { time: '12:00-13:00', type: '餐飲', title: '午餐｜知本風味合菜', note: '享用台東在地特色午餐，依桌次入座。', mapQuery: '台東 知本' },
+        { time: '13:20-14:00', type: '景點', title: '國立臺東大學（圖書資訊館）', note: '世界八大特色金字塔綠建築圖書館拍照打卡。', mapQuery: '國立臺東大學圖書資訊館' },
+        { time: '14:20-14:40', type: '景點', title: '阿美釋迦麻糬館（購買伴手禮）', note: '採買台東釋迦餅、麻糬與在地名產。', mapQuery: '台東 阿美釋迦麻糬館' },
+        { time: '15:25-19:47', type: '交通', title: '搭乘台鐵 427 次（臺東 → 松山）', note: '訂單號 A000753670（11車 / 12車），預計 19:47 平安返抵松山站！', mapQuery: '臺東車站' }
+      ]
+    ];
+
+    // =========================================================================
+    // 5. 鮪魚家族飯店臺東館周邊店家（含好樂迪 KTV）
+    // =========================================================================
+    const NEARBY_PLACES = [
+      {
+        name: '7-ELEVEN 寶桑門市',
+        category: '便利採買',
+        walk: '步行 1 分鐘',
+        hours: '24 小時營業',
+        desc: '就在飯店斜對面！臨時買飲料、零食、熱食或忘記帶的日用品最方便。',
+        query: '7-ELEVEN 寶桑門市 台東'
+      },
+      {
+        name: '寶雅 POYA 台東中華店',
+        category: '便利採買',
+        walk: '步行 3 分鐘',
+        hours: '10:00 – 22:00',
+        desc: '忘記帶牙刷、牙膏、保養品、防風配件或零食飲料，這裡一次補齊！',
+        query: '寶雅 台東中華店'
+      },
+      {
+        name: '全家便利商店 台東中正店',
+        category: '便利採買',
+        walk: '步行 3 分鐘',
+        hours: '24 小時營業',
+        desc: '買霜淇淋、咖啡或宵夜泡麵的好去處。',
+        query: '全家便利商店 台東中正店'
+      },
+      {
+        name: '好樂迪 KTV 台東店',
+        category: '逛街夜遊',
+        walk: '步行 2 分鐘',
+        hours: '週五 11:00–05:00 / 週六 10:00–05:00',
+        desc: '臺東市中華路一段 572 號（089-330-055）。晚上回飯店想續攤歡唱，走 2 分鐘就到！',
+        query: '好樂迪KTV 台東店'
+      },
+      {
+        name: '鐵花村・慢市集 & 波浪屋',
+        category: '逛街夜遊',
+        walk: '步行 6 分鐘',
+        hours: '市集約 17:00 – 22:00（燈海全晚亮燈）',
+        desc: '台東夜晚必逛！熱氣球彩繪燈海、原創手作市集與文創貨櫃屋，散步拍照超有氣氛。',
+        query: '鐵花村音樂聚落 台東'
+      },
+      {
+        name: '台東秀泰影城 / 秀泰生活',
+        category: '逛街夜遊',
+        walk: '步行 5 分鐘',
+        hours: '11:00 – 22:00（影城視場次）',
+        desc: '商場內有星巴克、Uniqlo、誠品與電影院，晚上想吹冷氣逛街或看晚場電影都很近。',
+        query: '台東秀泰生活'
+      },
+      {
+        name: '臺東觀光夜市（正氣路）',
+        category: '逛街夜遊',
+        walk: '步行 6 分鐘',
+        hours: '每週四、五、六 17:00 – 23:00',
+        desc: '我們住的週五、週六兩晚都有營業！在地小吃、烤肉、水果與遊戲攤位一次逛足。',
+        query: '臺東觀光夜市'
+      },
+      {
+        name: '阿鋐炸雞專賣店',
+        category: '宵夜甜品',
+        walk: '步行 5 分鐘',
+        hours: '11:00 – 23:00',
+        desc: '台東在地人激推的古早味炸雞！外酥內嫩多汁，晚上買回飯店配飲料超邪惡。',
+        query: '阿鋐炸雞專賣店 台東'
+      },
+      {
+        name: '藍蜻蜓速食專賣店',
+        category: '宵夜甜品',
+        walk: '步行 7 分鐘',
+        hours: '10:30 – 23:00',
+        desc: '台東經典排隊名店，招牌炸雞全餐與雞塊人氣超高。',
+        query: '藍蜻蜓速食專賣店 台東'
+      },
+      {
+        name: '叮哥茶飲 台東正氣店',
+        category: '宵夜甜品',
+        walk: '步行 4 分鐘',
+        hours: '09:00 – 22:00',
+        desc: '花東限定必喝手搖飲！推薦洛神花茶、紅烏龍鮮奶茶、初鹿鮮奶茶。',
+        query: '叮哥茶飲 台東正氣店'
+      },
+      {
+        name: '林家臭豆腐',
+        category: '宵夜甜品',
+        walk: '步行 5 分鐘',
+        hours: '14:00 – 20:00（售完為止）',
+        desc: '正氣路超人氣排隊美食，酥脆臭豆腐搭配滿滿九層塔與泡菜，建議早點去買。',
+        query: '台東 林家臭豆腐'
+      },
+      {
+        name: '寶桑湯圓（正氣路）',
+        category: '宵夜甜品',
+        walk: '步行 5 分鐘',
+        hours: '14:00 – 22:00',
+        desc: '超過 70 年老字號手工湯圓，冬天晚上來一碗熱呼呼的綜合紅豆湯圓超幸福！',
+        query: '台東 寶桑湯圓'
+      },
+      {
+        name: '寶桑豆花',
+        category: '宵夜甜品',
+        walk: '步行 6 分鐘',
+        hours: '14:00 – 21:50',
+        desc: '傳統古早味綿密豆花，可加薑汁熱湯，暖胃又不甜膩。',
+        query: '台東 寶桑豆花'
+      }
+    ];
+
+    // =========================================================================
+    // 6. 必帶物品清單資料（支援 localStorage 自動記憶勾選）
+    // =========================================================================
+    const CHECKLIST_DATA = [
+      {
+        group: '🪪 重要證件與盥洗備品',
+        items: [
+          { id: 'id_cards', label: '個人證件（身分證、健保卡、敬老卡...）', desc: '搭車驗票與飯店入住使用。' },
+          { id: 'toiletries', label: '個人盥洗用品（牙刷、牙膏、梳子、刮鬍刀）', desc: '鮪魚家族飯店響應環保，不主動提供一次性備品！' }
+        ]
+      },
+      {
+        group: '🧥 保暖防風穿搭',
+        items: [
+          { id: 'jacket', label: '防風厚外套、帽子或圍巾', desc: '12/26–27 轉冷且東海岸（三仙台、多良車站）海風大。' },
+          { id: 'shoes', label: '好走的運動鞋', desc: '伯朗大道騎電動車、三仙台步行與逛夜市必備。' }
+        ]
+      },
+      {
+        group: '💊 個人藥品與實用小物',
+        items: [
+          { id: 'medicine', label: '暈車藥與個人常備藥品', desc: '東海岸與南迴山路較彎，容易暈車的家人建議自備。' },
+          { id: 'umbrella', label: '輕便摺疊傘', desc: '12/25 台東可能有局部偶陣雨。' },
+          { id: 'powerbank', label: '行動電源 & 充電線', desc: '長途火車車程與沿途拍照耗電量較高。' },
+          { id: 'bottle', label: '保溫瓶', desc: '隨時補充溫熱開水，兼顧環保與保暖。' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 工具函式
+    // =========================================================================
+    function getAllPassengers() {
+      const list = [];
+      STAFF_DATA.forEach(s => {
+        list.push({
+          displayName: s.name,
+          searchName: s.name,
+          bus: s.bus,
+          dining: s.dining,
+          room: s.room,
+          goSeat: s.goSeat,
+          backSeat: s.backSeat,
+          isVeg: !!s.isVeg,
+          isFamily: false
+        });
+        (s.families || []).forEach(f => {
+          list.push({
+            displayName: f.name,
+            searchName: s.name,
+            bus: f.bus,
+            dining: f.dining,
+            room: f.room,
+            goSeat: f.goSeat,
+            backSeat: f.backSeat,
+            isVeg: !!f.isVeg,
+            isFamily: true
+          });
+        });
+      });
+      return list;
     }
 
-    // 靜默抓取台東 12/25–12/27 即時預報（離線或失敗時自動保留內建預報）
-    async function fetchLiveWeather() {
-      try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=22.7583&longitude=121.1444&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&start_date=2026-12-25&end_date=2026-12-27";
-        const res = await fetch(url);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data || !data.daily || !data.daily.time || data.daily.time.length < 3) return;
+    function getMapUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
 
-        for (let i = 0; i < 3; i++) {
-          const mapped = mapWmoCode(data.daily.weather_code[i]);
-          WEATHER_DATA[i].icon = mapped.icon;
-          WEATHER_DATA[i].desc = mapped.desc;
-          WEATHER_DATA[i].tempMin = Math.round(data.daily.temperature_2m_min[i]);
-          WEATHER_DATA[i].tempMax = Math.round(data.daily.temperature_2m_max[i]);
-          if (data.daily.precipitation_probability_max && data.daily.precipitation_probability_max[i] !== null) {
-            WEATHER_DATA[i].rainProb = Math.round(data.daily.precipitation_probability_max[i]);
-          }
-        }
-        weatherStatusText = "即時氣象更新";
-        renderWeatherCards();
-        renderItinerary(currentItineraryDay);
-      } catch (err) {
-        // 離線或網路受限時維持內建行前預報資料，不影響畫面操作
+    function getWalkDirUrl(destQuery) {
+      const origin = encodeURIComponent('鮪魚家族飯店臺東館');
+      const dest = encodeURIComponent(destQuery);
+      return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=walking`;
+    }
+
+    function loadChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem('philly_taitung_2026_checklist') || '{}');
+      } catch (e) {
+        return {};
       }
     }
 
-    // 產生 3 日天氣預報卡片 HTML（可同時用於首頁與行程分頁）
-    function buildWeatherWidgetHtml(isHomeMode) {
-      return `
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="flex items-center gap-1.5">
-              <span class="text-sm font-bold text-slate-800">🌤️ 台東 3 日天氣預報</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${weatherStatusText === '即時氣象更新' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}">
-                ${weatherStatusText}
-              </span>
-            </div>
-            <a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10014" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-tealMain hover:underline shrink-0">
-              氣象署 ↗
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            ${WEATHER_DATA.map((w, idx) => {
-              const isSelected = !isHomeMode && idx === currentItineraryDay;
-              return `
-                <button
-                  onclick="${isHomeMode ? `switchTab('itinerary'); renderItinerary(${idx});` : `renderItinerary(${idx});`}"
-                  class="text-left rounded-xl p-2.5 border transition active:scale-95 ${isSelected ? 'bg-tealLight border-tealMain ring-1 ring-tealMain/30' : 'bg-slate-50/80 border-slate-100 hover:border-teal-200'}"
-                >
-                  <div class="text-[11px] font-bold ${isSelected ? 'text-tealMain' : 'text-slate-600'} text-center">${w.label}</div>
-                  <div class="text-2xl text-center my-1 leading-none">${w.icon}</div>
-                  <div class="text-xs font-bold text-slate-800 text-center">${w.tempMin}°–${w.tempMax}°C</div>
-                  <div class="text-[10px] text-slate-500 text-center truncate mt-0.5">${w.desc}</div>
-                  <div class="text-[10px] text-sky-600 font-semibold text-center mt-0.5">💧 ${w.rainProb}%</div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          ${isHomeMode ? `
-            <div class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-amber-800 bg-amber-50/70 rounded-xl px-2.5 py-2 leading-relaxed">
-              🧥 <strong>保暖提醒：</strong>12/26–27 強冷空氣南下且海邊風大，請備妥<strong>防風厚外套</strong>與輕便雨具！點擊任一天可看行程。
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }
-
-    function renderWeatherCards() {
-      const overviewEl = document.getElementById('weatherOverview');
-      if (overviewEl) overviewEl.innerHTML = buildWeatherWidgetHtml(false);
-
-      const homeSlotEl = document.getElementById('homeWeatherSlot');
-      if (homeSlotEl) homeSlotEl.innerHTML = buildWeatherWidgetHtml(true);
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem('philly_taitung_2026_checklist', JSON.stringify(state));
+      } catch (e) {
+        // 忽略隱私模式儲存限制
+      }
     }
 
     // =========================================================================
-    // ⚙️ 導覽切換邏輯
+    // 分頁切換與快速查詢
     // =========================================================================
-    function switchTab(tabName) {
+    function switchTab(tabId) {
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      if (activePanel) activePanel.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('text-tealMain', 'font-bold');
         btn.classList.add('text-slate-400');
       });
-      const activeBtn = document.getElementById(`nav-${tabName}`);
-      activeBtn.classList.remove('text-slate-400');
-      activeBtn.classList.add('text-tealMain', 'font-bold');
-
+      const activeNav = document.getElementById(`nav-${tabId}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-slate-400');
+        activeNav.classList.add('text-tealMain', 'font-bold');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function switchGroupSubTab(subName) {
-      document.querySelectorAll('.group-sub-panel').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`sub-${subName}`).classList.remove('hidden');
-
-      ['bus', 'dining', 'rooms'].forEach(key => {
-        const btn = document.getElementById(`btn-group-${key}`);
-        btn.className = key === subName
-          ? "flex-1 py-2.5 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm"
-          : "flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50";
-      });
-    }
-
-    // =========================================================================
-    // 🔍 分頁 1：個人查詢邏輯
-    // =========================================================================
-    function formatSeatObj(s) {
-      return `${s.car}車 ${s.seat}號(${s.pos})`;
-    }
-
-    function formatTrainBlock(seat, familySeats, label, schedule, orderNo) {
-      if (!seat) {
-        return `
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-            <div class="flex justify-between items-center text-xs mb-1">
-              <span class="font-bold text-slate-600">${label}</span>
-              <span class="text-slate-400">${schedule}</span>
-            </div>
-            <div class="text-xs text-slate-400 italic">未列於團票名單</div>
-          </div>
-        `;
+    function quickSearch(keyword) {
+      switchTab('search');
+      const input = document.getElementById('searchInput');
+      if (input) {
+        input.value = keyword;
+        handleSearch();
       }
-      const famHtml = familySeats && familySeats.length > 0
-        ? `<div class="mt-1.5 pt-1.5 border-t border-slate-200/70 text-xs text-slate-600 flex items-start gap-1.5">
-             <span class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold shrink-0 text-[10px]">同行家人</span>
-             <span class="leading-relaxed">${familySeats.map(formatSeatObj).join('、')}</span>
-           </div>`
-        : '';
+    }
 
-      return `
-        <div class="bg-tealLight/50 rounded-xl p-3 border border-teal-100">
-          <div class="flex justify-between items-center text-xs mb-1">
-            <span class="font-bold text-tealDark">${label}</span>
-            <span class="text-[11px] text-slate-500">${schedule}</span>
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) {
+        input.value = '';
+        handleSearch();
+        input.focus();
+      }
+    }
+
+    function openDayFromWeather(dayIdx) {
+      switchTab('itinerary');
+      renderItinerary(dayIdx);
+    }
+
+    // =========================================================================
+    // 🌤️ 天氣預報渲染與 Open-Meteo 即時抓取
+    // =========================================================================
+    function mapWmoCode(code) {
+      if (code === 0) return { icon: '☀️', desc: '晴朗無雲' };
+      if (code <= 2) return { icon: '⛅', desc: '晴時多雲' };
+      if (code === 3) return { icon: '☁️', desc: '陰天多雲' };
+      if (code >= 45 && code <= 48) return { icon: '🌫️', desc: '起霧陰涼' };
+      if (code >= 51 && code <= 67) return { icon: '🌦️', desc: '陰時偶陣雨' };
+      if (code >= 80 && code <= 82) return { icon: '🌧️', desc: '短暫陣雨' };
+      if (code >= 95) return { icon: '⛈️', desc: '雷陣雨' };
+      return { icon: '⛅', desc: '多雲時晴' };
+    }
+
+    function renderHomeWeather() {
+      const grid = document.getElementById('homeWeatherGrid');
+      if (!grid) return;
+      grid.innerHTML = WEATHER_DATA.map((w, idx) => `
+        <button type="button" onclick="openDayFromWeather(${idx})" class="bg-slate-50 hover:bg-tealLight border border-slate-100 hover:border-teal-200 rounded-xl p-2.5 text-center transition active:scale-95">
+          <div class="text-[11px] font-bold text-slate-500">${w.label}</div>
+          <div class="text-2xl my-1">${w.icon}</div>
+          <div class="text-xs font-bold text-slate-800">${w.min}°–${w.max}°</div>
+          <div class="text-[10px] text-sky-600 font-medium mt-0.5">💧 ${w.pop}%</div>
+        </button>
+      `).join('');
+    }
+
+    function renderDayWeatherBanner(dayIdx) {
+      const banner = document.getElementById('dayWeatherBanner');
+      if (!banner) return;
+      const w = WEATHER_DATA[dayIdx];
+      if (!w) return;
+      banner.innerHTML = `
+        <div class="bg-gradient-to-r from-sky-50 to-tealLight border border-teal-100 rounded-2xl p-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">${w.icon}</span>
+              <div>
+                <div class="text-xs font-bold text-slate-800">${w.dayTitle}（${w.label}）台東天氣：${w.desc}</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">氣溫 <strong>${w.min}°C ～ ${w.max}°C</strong>｜降雨機率 <strong>${w.pop}%</strong></div>
+              </div>
+            </div>
           </div>
-          <div class="flex justify-between items-center">
-            <span class="text-sm font-bold text-tealMain">${formatSeatObj(seat)}</span>
-            <span class="text-[10px] text-slate-400">單號 ${orderNo}</span>
-          </div>
-          ${famHtml}
+          <p class="text-[11px] text-tealDark bg-white/75 rounded-xl px-2.5 py-1.5 border border-teal-100/80 leading-relaxed">
+            💡 ${w.tip}
+          </p>
         </div>
       `;
     }
 
-    function formatRoomDetails(person) {
-      return person.rooms.map(roomNum => {
-        const roomObj = ROOMS_DATA.find(r => r.room === roomNum);
-        if (!roomObj) return `${roomNum} 號房`;
+    async function fetchLiveWeather() {
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=22.7583&longitude=121.1444&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=14';
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.daily || !data.daily.time) return;
 
-        if (roomObj.note && roomObj.note.includes('家人房')) {
-          return `<span class="font-bold text-slate-800">${roomNum} 號房</span> <span class="text-xs text-slate-500">(${roomObj.type}，${roomObj.note})</span>`;
+        let updated = false;
+        WEATHER_DATA.forEach(w => {
+          const idx = data.daily.time.indexOf(w.date);
+          if (idx !== -1) {
+            const mapped = mapWmoCode(data.daily.weather_code[idx]);
+            w.icon = mapped.icon;
+            w.desc = mapped.desc;
+            w.min = Math.round(data.daily.temperature_2m_min[idx]);
+            w.max = Math.round(data.daily.temperature_2m_max[idx]);
+            w.pop = data.daily.precipitation_probability_max[idx] ?? w.pop;
+            updated = true;
+          }
+        });
+
+        if (updated) {
+          const badge = document.getElementById('weatherStatusBadge');
+          if (badge) {
+            badge.textContent = '即時預報';
+            badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold';
+          }
+          renderHomeWeather();
+          renderDayWeatherBanner(currentDayIdx);
         }
-
-        const cleanName = person.name;
-        const roommates = roomObj.members.filter(m => m !== cleanName);
-
-        let detailText = roomObj.type;
-        if (roommates.length > 0) {
-          detailText += `，室友：${roommates.join('、')}`;
-        } else if (roomObj.note) {
-          detailText += `，${roomObj.note}`;
-        }
-
-        return `<span class="font-bold text-slate-800">${roomNum} 號房</span> <span class="text-xs text-slate-500">(${detailText})</span>`;
-      }).join('<br>');
+      } catch (e) {
+        // 離線或連線失敗時自動保留內建預報
+      }
     }
 
-    // 產生專屬「同行家人資訊」完整摘要區塊
-    function formatFamilySummary(p) {
-      if (!p.family || p.family <= 0) return '';
-
-      // 整理家人住宿資訊
-      const familyRoomObjs = p.rooms
-        .map(num => ROOMS_DATA.find(r => r.room === num))
-        .filter(Boolean);
-      const separateFamRoom = familyRoomObjs.find(r => r.note && r.note.includes('家人房'));
-      const famRoomText = separateFamRoom
-        ? `${separateFamRoom.room} 號房（${separateFamRoom.type}，${separateFamRoom.note}）`
-        : `同住 ${familyRoomObjs.map(r => `${r.room} 號房（${r.type}）`).join('、')}`;
-
-      // 整理家人去／回程火車座位
-      const goFamText = (p.goFamily && p.goFamily.length > 0)
-        ? p.goFamily.map(formatSeatObj).join('、')
-        : '未列於去程團票名單';
-      const backFamText = (p.backFamily && p.backFamily.length > 0)
-        ? p.backFamily.map(formatSeatObj).join('、')
-        : '未列於回程團票名單';
-
-      return `
-        <div class="bg-amber-50/70 rounded-xl p-3 border border-amber-200/80 space-y-2">
-          <div class="flex items-center justify-between border-b border-amber-200/60 pb-1.5">
-            <span class="text-xs font-bold text-amber-900">👨‍👩‍👧‍👦 同行家人資訊</span>
-            <span class="text-[11px] font-bold bg-amber-200/70 text-amber-900 px-2 py-0.5 rounded-full">共 ${p.family} 位家人</span>
-          </div>
-          <div class="space-y-1.5 text-xs text-slate-700">
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500 shrink-0">🚌 遊覽車</span>
-              <span class="font-bold text-slate-800 text-right">同搭 第 ${p.bus} 車（含本人共 ${1 + p.family} 人）</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500 shrink-0">🍽️ 用餐桌次</span>
-              <span class="font-bold text-slate-800 text-right">同坐 ${p.table}（含本人共 ${1 + p.family} 位）</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500 shrink-0">🏨 家人住宿</span>
-              <span class="font-bold text-slate-800 text-right">${famRoomText}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500 shrink-0">🚆 去程座位</span>
-              <span class="font-semibold ${p.goFamily && p.goFamily.length > 0 ? 'text-tealMain' : 'text-slate-400 italic'} text-right">${goFamText}</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="text-slate-500 shrink-0">🚆 回程座位</span>
-              <span class="font-semibold ${p.backFamily && p.backFamily.length > 0 ? 'text-tealMain' : 'text-slate-400 italic'} text-right">${backFamText}</span>
-            </div>
-          </div>
-        </div>
-      `;
+    // =========================================================================
+    // 🔍 分頁 1：個人與同行家人查詢
+    // =========================================================================
+    function getRoommates(roomNo, excludeName) {
+      const roomObj = ROOMS_DATA.find(r => r.room === roomNo);
+      if (!roomObj) return '請見分房總表';
+      const others = roomObj.members.filter(m => m !== excludeName);
+      return others.length > 0 ? others.join('、') : '單人入住';
     }
 
     function handleSearch() {
       const input = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
-      const keyword = input.value.trim();
-
-      clearBtn.classList.toggle('hidden', keyword.length === 0);
+      const weatherCard = document.getElementById('homeWeatherCard');
       const container = document.getElementById('searchResults');
+      if (!input || !container) return;
+
+      const keyword = input.value.trim();
+      if (clearBtn) clearBtn.classList.toggle('hidden', !keyword);
+      if (weatherCard) weatherCard.classList.toggle('hidden', !!keyword);
 
       if (!keyword) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center">
-            <div class="text-3xl mb-1.5">🌊</div>
-            <p class="text-sm font-bold text-slate-700">歡迎使用 2026 菲力台東同仁旅遊隨身手冊</p>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">輸入姓名（支援部分字詞）、別稱或房號，<br>即可一次查看去回程火車、遊覽車、桌次與室友！</p>
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 text-center">
+            <div class="text-3xl mb-2">🌴</div>
+            <div class="text-sm font-bold text-slate-700">輸入姓名即可查詢專屬旅遊卡片</div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              一次掌握您的去回程火車座位、遊覽車車號、用餐桌次、<br>鮪魚家族飯店房號與同房室友（含同行家人資訊）。
+            </p>
           </div>
-          <div id="homeWeatherSlot"></div>
         `;
-        renderWeatherCards();
         return;
       }
 
-      const cleanKeyword = keyword.replace('(家)', '');
-      const matches = STAFF_DATA.filter(p => {
-        return p.name.includes(cleanKeyword) ||
-               p.aliases.some(a => a.includes(keyword) || a.includes(cleanKeyword)) ||
-               p.rooms.some(r => r.includes(keyword)) ||
-               p.table.includes(keyword) ||
-               (keyword === '家人' && p.family > 0);
+      const kw = keyword.toLowerCase();
+      const matches = STAFF_DATA.filter(s => {
+        if (s.name.toLowerCase().includes(kw)) return true;
+        if ((s.aliases || []).some(a => a.toLowerCase().includes(kw))) return true;
+        if (s.room.includes(kw)) return true;
+        if (s.dining.includes(kw)) return true;
+        if (kw === '素食' && s.isVeg) return true;
+        if (kw === '家人' && (s.families || []).length > 0) return true;
+        if ((s.families || []).some(f => f.name.toLowerCase().includes(kw) || f.room.includes(kw))) return true;
+        return false;
       });
 
       if (matches.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-red-100 p-6 text-center">
-            <div class="text-3xl mb-2">🧐</div>
-            <p class="text-sm font-bold text-red-500">找不到「${keyword}」</p>
-            <p class="text-xs text-slate-400 mt-1">請確認名字是否有誤，或嘗試輸入姓氏、房號</p>
+          <div class="bg-white rounded-2xl shadow-sm border border-rose-100 p-5 text-center">
+            <div class="text-2xl mb-1.5">🤔</div>
+            <div class="text-sm font-bold text-rose-600">找不到「${keyword}」的資料</div>
+            <p class="text-xs text-slate-400 mt-1">請確認姓名或房號是否正確，或改用「分組總表」瀏覽。</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = matches.map(p => {
-        const familyBadge = p.family > 0
-          ? `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">+${p.family} 位家人</span>`
-          : '';
-        const vegBadge = p.isVeg
-          ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">🥬 素食</span>`
+      container.innerHTML = matches.map(s => {
+        const roommates = getRoommates(s.room, s.name);
+        const roomObj = ROOMS_DATA.find(r => r.room === s.room);
+        const roomType = roomObj ? roomObj.type : '';
+
+        const familyHtml = (s.families && s.families.length > 0)
+          ? `
+            <div class="mt-3 pt-3 border-t border-dashed border-slate-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-amber-800">👨‍👩‍👧‍👦 同行家人資訊（${s.families.length} 位）</span>
+              </div>
+              <div class="space-y-2">
+                ${s.families.map(f => {
+                  const sameRoom = f.room === s.room;
+                  return `
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5 text-xs">
+                      <div class="flex items-center justify-between font-bold text-amber-900 mb-1.5">
+                        <span>${f.name}</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-800">
+                          🏨 ${f.room} 房${sameRoom ? '（同房）' : '（家人房）'}
+                        </span>
+                      </div>
+                      <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600">
+                        <div>🚌 遊覽車：<strong class="text-slate-800">第 ${f.bus} 車</strong></div>
+                        <div>🍽️ 桌次：<strong class="text-slate-800">${f.dining}</strong></div>
+                        <div class="col-span-2">🚆 去程 410：<strong class="text-slate-800">${f.goSeat}</strong></div>
+                        <div class="col-span-2">🚆 回程 427：<strong class="text-slate-800">${f.backSeat}</strong></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `
           : '';
 
         return `
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden animate-fade-in">
-            <div class="bg-tealLight/70 px-4 py-3 border-b border-teal-100 flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-full bg-tealMain text-white flex items-center justify-center font-bold text-sm">
-                  ${p.name.charAt(0)}
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 animate-fade-in">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-9 h-9 rounded-full bg-tealLight text-tealMain font-bold flex items-center justify-center text-sm border border-teal-200">
+                  ${s.name.slice(0, 1)}
                 </span>
-                <h3 class="text-lg font-bold text-slate-800">${p.name}</h3>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-base font-bold text-slate-800">${s.name}</h3>
+                    ${s.isVeg ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-lime-100 text-lime-800 border border-lime-200">🥬 素食</span>' : ''}
+                    ${(s.families && s.families.length > 0) ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">+${s.families.length} 家人</span>` : ''}
+                  </div>
+                  <div class="text-[11px] text-slate-400">鮪魚家族飯店臺東館・${s.room} 房</div>
+                </div>
               </div>
-              <div class="flex items-center gap-1.5">
-                ${familyBadge}
-                ${vegBadge}
+              <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-200">
+                🚌 第 ${s.bus} 車
+              </span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                <span class="text-slate-500">🚆 去程 410 次 (12/25)</span>
+                <span class="font-bold text-slate-800">${s.goSeat}</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                <span class="text-slate-500">🚆 回程 427 次 (12/27)</span>
+                <span class="font-bold text-slate-800">${s.backSeat}</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                <span class="text-slate-500">🍽️ 用餐桌次</span>
+                <span class="font-bold ${s.isVeg ? 'text-lime-700' : 'text-slate-800'}">${s.dining}</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                <span class="text-slate-500">🏨 住宿房號</span>
+                <span class="font-bold text-tealMain">${s.room} 號房 ${roomType ? `(${roomType})` : ''}</span>
+              </div>
+              <div class="flex justify-between items-start py-1">
+                <span class="text-slate-500 shrink-0">🛏️ 同房室友</span>
+                <span class="font-bold text-slate-800 text-right">${roommates}</span>
               </div>
             </div>
 
-            <div class="p-4 space-y-3 text-sm">
-              <!-- 遊覽車 & 桌次 雙欄摘要 -->
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
-                  <div class="text-[11px] text-slate-400 mb-0.5">🚌 遊覽車</div>
-                  <div class="font-bold text-tealMain">
-                    第 ${p.bus} 車${p.family > 0 ? ` <span class="text-[11px] font-medium text-amber-700">(含家${1 + p.family}人)</span>` : ''}
-                  </div>
-                </div>
-                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
-                  <div class="text-[11px] text-slate-400 mb-0.5">🍽️ 用餐桌次</div>
-                  <div class="font-bold ${p.isVeg ? 'text-emerald-700' : 'text-slate-800'}">
-                    ${p.isVeg ? '🥬 素食專區' : p.table}${p.family > 0 ? ` <span class="text-[11px] font-medium text-amber-700">(含家${1 + p.family}位)</span>` : ''}
-                  </div>
-                </div>
-              </div>
-
-              <!-- 住宿房號 -->
-              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                <div class="text-[11px] text-slate-400 mb-1">🏨 鮪魚家族台東館｜房號與室友</div>
-                <div class="leading-relaxed text-sm">${formatRoomDetails(p)}</div>
-              </div>
-
-              <!-- 同行家人專屬資訊卡（有攜伴時自動展開） -->
-              ${formatFamilySummary(p)}
-
-              <!-- 去程火車 -->
-              ${formatTrainBlock(p.goSeat, p.goFamily, "🚆 去程 12/25｜410次", "08:02 松山→11:54 池上", "B000753816")}
-
-              <!-- 回程火車 -->
-              ${formatTrainBlock(p.backSeat, p.backFamily, "🚆 回程 12/27｜427次", "15:25 臺東→19:47 松山", "A000753670")}
-            </div>
+            ${familyHtml}
           </div>
         `;
       }).join('');
     }
 
-    function quickSearch(text) {
-      document.getElementById('searchInput').value = text;
-      handleSearch();
+    // =========================================================================
+    // 🚆 分頁 2：台鐵標準座位圖（號碼小的在前｜左 1、3 ＋ 走道 ＋ 右 4、2）
+    // =========================================================================
+    function parseSeatInfo(seatStr) {
+      if (!seatStr || seatStr.includes('未列')) return null;
+      const m = seatStr.match(/(\d+)車\s*(\d+)號/);
+      if (!m) return null;
+      return { car: parseInt(m[1], 10), seat: parseInt(m[2], 10) };
     }
 
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      handleSearch();
-      document.getElementById('searchInput').focus();
-    }
+    function renderTrain(dir) {
+      currentTrainDir = dir;
+      const btnGo = document.getElementById('btn-train-go');
+      const btnBack = document.getElementById('btn-train-back');
+      const metaCard = document.getElementById('trainMetaCard');
+      const container = document.getElementById('trainSeatsContainer');
 
-    // =========================================================================
-    // 🚆 分頁 2：火車座位總覽（自動彙整並依車廂與座號排序）
-    // =========================================================================
-    function renderTrain(direction) {
-      const isGo = direction === 'go';
-      document.getElementById('btn-train-go').className = isGo
-        ? "flex-1 py-2.5 rounded-xl font-bold text-sm transition bg-tealMain text-white shadow-sm"
-        : "flex-1 py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
-      document.getElementById('btn-train-back').className = !isGo
-        ? "flex-1 py-2.5 rounded-xl font-bold text-sm transition bg-tealMain text-white shadow-sm"
-        : "flex-1 py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+      if (dir === 'go') {
+        btnGo.className = 'py-2.5 rounded-xl font-bold text-sm transition bg-tealMain text-white shadow-sm';
+        btnBack.className = 'py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50';
+      } else {
+        btnBack.className = 'py-2.5 rounded-xl font-bold text-sm transition bg-tealMain text-white shadow-sm';
+        btnGo.className = 'py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50';
+      }
 
-      const meta = isGo
+      const isGo = dir === 'go';
+      const trainInfo = isGo
         ? {
-            title: "去程 12/25 (五)｜台鐵 410 次",
-            fromTime: "08:02", fromStation: "松山站",
-            toTime: "11:54", toStation: "池上站",
-            orderNo: "B000753816",
-            summary: "9車 9席 / 10車 52席",
-            cars: [9, 10],
-            unlistedNote: "總監、總監家人、歐良貞、祁貴梅、祁貴梅家人 未列於去程團票名單"
+            no: '410 次（新自強 EMU3000）',
+            date: '2026/12/25 (五)',
+            route: '08:02 松山 → 11:54 池上',
+            order: 'B000753816',
+            cars: [
+              { car: 9, totalRows: 13 },
+              { car: 10, totalRows: 13 }
+            ]
           }
         : {
-            title: "回程 12/27 (日)｜台鐵 427 次",
-            fromTime: "15:25", fromStation: "臺東站",
-            toTime: "19:47", toStation: "松山站",
-            orderNo: "A000753670",
-            summary: "11車 52席 / 12車 9席",
-            cars: [11, 12],
-            unlistedNote: "總監、總監家人、歐良貞、鍾存貞、鍾存貞家人、廖梓涵 未列於回程團票名單"
+            no: '427 次（新自強 EMU3000）',
+            date: '2026/12/27 (日)',
+            route: '15:25 臺東 → 19:47 松山',
+            order: 'A000753670',
+            cars: [
+              { car: 11, totalRows: 13 },
+              { car: 12, totalRows: 10 }
+            ]
           };
 
-      // 收集該班次所有座位
-      const carMap = {};
-      meta.cars.forEach(c => carMap[c] = []);
+      // 建立座位對照表 map[car][seatNum] = passenger
+      const allPassengers = getAllPassengers();
+      const seatMap = {};
+      let assignedCount = 0;
 
-      STAFF_DATA.forEach(p => {
-        const seat = isGo ? p.goSeat : p.backSeat;
-        const fam = isGo ? p.goFamily : p.backFamily;
-        if (seat && carMap[seat.car]) {
-          carMap[seat.car].push({ seat: seat.seat, pos: seat.pos, name: p.name, isFam: false });
-        }
-        if (fam && fam.length > 0) {
-          fam.forEach(fs => {
-            if (carMap[fs.car]) {
-              carMap[fs.car].push({ seat: fs.seat, pos: fs.pos, name: `${p.name}(家)`, isFam: true });
-            }
-          });
+      allPassengers.forEach(p => {
+        const seatStr = isGo ? p.goSeat : p.backSeat;
+        const parsed = parseSeatInfo(seatStr);
+        if (parsed) {
+          if (!seatMap[parsed.car]) seatMap[parsed.car] = {};
+          seatMap[parsed.car][parsed.seat] = p;
+          assignedCount++;
         }
       });
 
-      // 依座號由小到大排序
-      meta.cars.forEach(c => carMap[c].sort((a, b) => a.seat - b.seat));
+      metaCard.innerHTML = `
+        <div class="flex items-start justify-between gap-2 mb-2.5">
+          <div>
+            <div class="text-sm font-bold text-slate-800">${trainInfo.no}</div>
+            <div class="text-xs text-tealMain font-bold mt-0.5">${trainInfo.date}｜${trainInfo.route}</div>
+          </div>
+          <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-1 rounded-lg border border-slate-200 shrink-0">單號 ${trainInfo.order}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+          <span class="font-bold text-tealDark">🚆 台鐵座位配置（1號在前，單號在左、雙號在右）</span>
+          <span>•</span>
+          <span>本團已劃 <strong>${assignedCount}</strong> 席</span>
+        </div>
+        <div class="flex items-center justify-center gap-4 mt-2.5 text-[11px] text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-sky-100 border border-sky-400 inline-block"></span>靠窗</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400 inline-block"></span>靠走道</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-50 border border-dashed border-slate-300 inline-block"></span>非本團</span>
+        </div>
+        <p class="text-[11px] text-center text-slate-400 mt-1.5">💡 點擊座位上的姓名，可直接查看該位同仁完整資訊</p>
+      `;
 
-      const carsHtml = meta.cars.map(carNum => {
-        const seats = carMap[carNum];
+      // 繪製每個車廂（統一號碼小的在前：第 1 排 → 最後一排）
+      container.innerHTML = trainInfo.cars.map(carCfg => {
+        const carSeats = seatMap[carCfg.car] || {};
+        const carCount = Object.keys(carSeats).length;
+
+        const rowOrder = [];
+        for (let r = 1; r <= carCfg.totalRows; r++) rowOrder.push(r);
+
+        // 找出有本團成員的排次，將完全無人的空排次合併提示
+        const occupiedRows = rowOrder.filter(r => {
+          const base = (r - 1) * 4;
+          return carSeats[base + 1] || carSeats[base + 2] || carSeats[base + 3] || carSeats[base + 4];
+        });
+
+        let rowsHtml = '';
+        let skippedBuffer = [];
+
+        const flushSkipped = () => {
+          if (skippedBuffer.length > 0) {
+            const label = skippedBuffer.length === 1
+              ? `第 ${skippedBuffer[0]} 排（非本團座位）`
+              : `第 ${skippedBuffer[0]} – ${skippedBuffer[skippedBuffer.length - 1]} 排（共 ${skippedBuffer.length} 排非本團座位）`;
+            rowsHtml += `
+              <div class="text-center text-[11px] text-slate-400 py-1.5 bg-slate-50/80 rounded-lg border border-dashed border-slate-200 my-1">
+                ⋮ ${label} ⋮
+              </div>
+            `;
+            skippedBuffer = [];
+          }
+        };
+
+        const renderSeatCell = (seatNum, isWindow) => {
+          const p = carSeats[seatNum];
+          if (!p) {
+            return `
+              <div class="h-12 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 flex flex-col items-center justify-center text-slate-300">
+                <span class="text-[10px] font-mono">${seatNum}</span>
+              </div>
+            `;
+          }
+          const colorCls = isWindow
+            ? 'bg-sky-50 border-sky-300 hover:bg-sky-100 text-sky-900'
+            : 'bg-amber-50 border-amber-300 hover:bg-amber-100 text-amber-900';
+          const badgeCls = isWindow ? 'bg-sky-500 text-white' : 'bg-amber-500 text-white';
+          const shortName = p.displayName.replace(/家人\s*\d*/, '(家)');
+
+          return `
+            <button type="button" onclick="quickSearch('${p.searchName}')" class="h-12 w-full rounded-xl border ${colorCls} flex flex-col items-center justify-center px-0.5 transition active:scale-95 shadow-xs relative overflow-hidden">
+              <span class="text-[9px] font-bold px-1.5 rounded-b-md ${badgeCls} absolute top-0 left-1/2 -translate-x-1/2 leading-tight">${seatNum}</span>
+              <span class="text-[11px] font-bold leading-tight mt-2.5 truncate max-w-full">${shortName}</span>
+            </button>
+          `;
+        };
+
+        rowOrder.forEach(r => {
+          const hasAny = occupiedRows.includes(r);
+          if (!hasAny) {
+            skippedBuffer.push(r);
+            return;
+          }
+          flushSkipped();
+
+          const base = (r - 1) * 4;
+          const s1 = base + 1; // 單號靠窗
+          const s3 = base + 3; // 單號靠走道
+          const s4 = base + 4; // 雙號靠走道
+          const s2 = base + 2; // 雙號靠窗
+
+          // 台鐵標準配置：靠窗(1) | 靠走道(3) | 走道 | 靠走道(4) | 靠窗(2)
+          rowsHtml += `
+            <div class="grid grid-cols-[1fr_1fr_28px_1fr_1fr] gap-1.5 items-center my-1.5">
+              ${renderSeatCell(s1, true)}
+              ${renderSeatCell(s3, false)}
+              <div class="text-center text-[10px] font-bold text-slate-400 select-none">${r}排</div>
+              ${renderSeatCell(s4, false)}
+              ${renderSeatCell(s2, true)}
+            </div>
+          `;
+        });
+        flushSkipped();
+
         return `
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-            <div class="bg-tealLight/70 px-4 py-2.5 border-b border-teal-100 flex justify-between items-center">
-              <span class="font-bold text-tealMain text-sm">🚃 第 ${carNum} 車廂</span>
-              <span class="text-xs font-semibold text-tealDark bg-white px-2.5 py-0.5 rounded-full border border-teal-100">${seats.length} 席</span>
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5">
+            <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-xl bg-tealMain text-white text-xs font-bold">🚆 第 ${carCfg.car} 車</span>
+                <span class="text-xs text-slate-500">本團 ${carCount} 席</span>
+              </div>
+              <span class="text-[11px] font-medium text-slate-500 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200">1 ～ ${carCfg.totalRows * 4} 號</span>
             </div>
-            <div class="p-3 grid grid-cols-2 gap-2">
-              ${seats.map(s => `
-                <div class="flex items-center justify-between p-2 rounded-xl border ${s.isFam ? 'bg-amber-50/40 border-amber-100' : 'bg-slate-50 border-slate-100'}">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-7 h-7 rounded-lg ${s.pos === '靠窗' ? 'bg-tealMain text-white' : 'bg-slate-200 text-slate-700'} flex items-center justify-center font-bold text-xs shrink-0">
-                      ${s.seat}
-                    </span>
-                    <div class="truncate">
-                      <div class="text-xs font-bold text-slate-800 truncate">${s.name}</div>
-                      <div class="text-[10px] ${s.pos === '靠窗' ? 'text-tealMain' : 'text-slate-400'}">${s.pos}</div>
-                    </div>
-                  </div>
-                </div>
-              `).join('')}
+
+            <!-- 台鐵標準欄位標示 -->
+            <div class="grid grid-cols-[1fr_1fr_28px_1fr_1fr] gap-1.5 text-[10px] font-bold text-center mb-2">
+              <div class="py-1 rounded-lg bg-sky-50 text-sky-700">靠窗</div>
+              <div class="py-1 rounded-lg bg-amber-50 text-amber-700">靠走道</div>
+              <div class="py-1 text-slate-400">走道</div>
+              <div class="py-1 rounded-lg bg-amber-50 text-amber-700">靠走道</div>
+              <div class="py-1 rounded-lg bg-sky-50 text-sky-700">靠窗</div>
             </div>
+
+            ${rowsHtml}
           </div>
         `;
       }).join('');
-
-      document.getElementById('trainContainer').innerHTML = `
-        <!-- 班次資訊卡 -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold ${isGo ? 'bg-tealMain' : 'bg-sunOrange'} text-white px-2.5 py-0.5 rounded-md">${meta.title}</span>
-            <span class="text-xs font-mono font-bold text-slate-500">單號 ${meta.orderNo}</span>
-          </div>
-          <div class="flex items-center justify-between my-3 px-2">
-            <div>
-              <div class="text-xl font-bold text-slate-800">${meta.fromTime}</div>
-              <div class="text-xs text-slate-500">${meta.fromStation}</div>
-            </div>
-            <div class="flex-1 flex flex-col items-center px-4">
-              <span class="text-[11px] font-medium text-tealMain">${meta.summary}</span>
-              <div class="w-full h-0.5 bg-teal-200 relative my-1.5">
-                <div class="w-2 h-2 rounded-full ${isGo ? 'bg-tealMain' : 'bg-sunOrange'} absolute -right-1 -top-[3px]"></div>
-              </div>
-            </div>
-            <div class="text-right">
-              <div class="text-xl font-bold text-slate-800">${meta.toTime}</div>
-              <div class="text-xs text-slate-500">${meta.toStation}</div>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
-            <div class="flex items-center gap-3">
-              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-tealMain inline-block"></span> 靠窗</span>
-              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-300 inline-block"></span> 靠走道</span>
-            </div>
-            <span>依座號排序</span>
-          </div>
-        </div>
-
-        <!-- 車廂清單 -->
-        ${carsHtml}
-
-        <!-- 未列於團票提醒 -->
-        <div class="bg-slate-100 rounded-xl p-3 text-xs text-slate-500 leading-relaxed">
-          ℹ️ <strong>備註：</strong>${meta.unlistedNote}。
-        </div>
-      `;
     }
 
     // =========================================================================
-    // 📅 分頁 3：每日行程總覽
+    // 📅 分頁 3：三天兩夜行程總覽
     // =========================================================================
-    function getCategoryStyle(category) {
-      switch (category) {
-        case '交通': return 'bg-sky-100 text-sky-800 border-sky-200';
-        case '餐飲': return 'bg-amber-100 text-amber-800 border-amber-200';
-        case '住宿': return 'bg-purple-100 text-purple-800 border-purple-200';
-        default:     return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      }
-    }
-
     function renderItinerary(dayIdx) {
-      currentItineraryDay = dayIdx;
-      renderWeatherCards();
-
-      [0, 1, 2].forEach(i => {
+      currentDayIdx = dayIdx;
+      for (let i = 0; i < 3; i++) {
         const btn = document.getElementById(`btn-day-${i}`);
-        btn.className = i === dayIdx
-          ? "flex-1 py-2.5 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm"
-          : "flex-1 py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50";
-      });
+        if (!btn) continue;
+        if (i === dayIdx) {
+          btn.className = 'py-2 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm';
+        } else {
+          btn.className = 'py-2 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50';
+        }
+      }
 
-      const dayData = ITINERARY_DATA[dayIdx];
-      const dayWeather = WEATHER_DATA[dayIdx];
-      document.getElementById('itineraryContainer').innerHTML = `
-        <h3 class="font-bold text-tealMain text-base mb-3 pb-2 border-b border-slate-100">${dayData.dayTitle}</h3>
-        <div class="mb-4 bg-sky-50/70 border border-sky-100 rounded-xl p-3 flex items-start gap-2.5">
-          <span class="text-xl leading-none mt-0.5">${dayWeather.icon}</span>
-          <div class="text-xs leading-relaxed">
-            <div class="font-bold text-sky-900">
-              當日預報：${dayWeather.desc}｜${dayWeather.tempMin}°–${dayWeather.tempMax}°C｜降雨機率 ${dayWeather.rainProb}%
+      renderDayWeatherBanner(dayIdx);
+
+      const typeStyles = {
+        '交通': 'bg-sky-100 text-sky-800',
+        '餐飲': 'bg-amber-100 text-amber-800',
+        '景點': 'bg-emerald-100 text-emerald-800',
+        '住宿': 'bg-purple-100 text-purple-800'
+      };
+
+      const items = ITINERARY_DATA[dayIdx] || [];
+      const container = document.getElementById('itineraryContainer');
+      if (!container) return;
+
+      container.innerHTML = items.map(item => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 flex gap-3 items-start">
+          <div class="w-16 shrink-0 pt-0.5">
+            <div class="text-xs font-bold font-mono text-tealMain leading-tight">${item.time.replace('-', '<br>')}</div>
+            <span class="inline-block mt-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md ${typeStyles[item.type] || 'bg-slate-100 text-slate-600'}">${item.type}</span>
+          </div>
+          <div class="flex-1 min-w-0 border-l-2 border-tealLight pl-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-800 leading-snug">${item.title}</h3>
+              <a href="${getMapUrl(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-1 rounded-lg bg-slate-50 hover:bg-tealLight text-tealMain border border-slate-200 text-[11px] font-bold active:scale-95 transition">
+                📍 地圖
+              </a>
             </div>
-            <div class="text-sky-800/90 mt-0.5">${dayWeather.tip}</div>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${item.note}</p>
           </div>
         </div>
-        <div class="relative border-l-2 border-teal-200 ml-3 space-y-5 pb-1">
-          ${dayData.events.map(ev => {
-            const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}`;
-            const badgeStyle = getCategoryStyle(ev.category);
-            return `
-              <div class="relative pl-5">
-                <span class="w-3 h-3 rounded-full ${ev.highlight ? 'bg-sunOrange ring-4 ring-amber-100' : 'bg-tealMain ring-4 ring-teal-50'} absolute -left-[7px] top-1"></span>
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-bold ${ev.highlight ? 'text-amber-600' : 'text-tealMain'}">${ev.time}</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeStyle}">${ev.category}</span>
-                  </div>
-                  <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-50 hover:bg-tealLight text-tealMain border border-slate-200 hover:border-teal-200 rounded-lg text-[11px] font-bold transition shrink-0 active:scale-95">
-                    <span>📍</span><span>地圖</span>
-                  </a>
-                </div>
-                <div class="font-bold text-slate-800 text-sm">${ev.title}</div>
-                <div class="text-xs text-slate-500 mt-0.5 leading-relaxed">${ev.note}</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
+      `).join('');
     }
 
     // =========================================================================
     // 📋 分頁 4：分組總表（遊覽車 / 用餐桌次 / 住宿分房）
     // =========================================================================
+    function switchGroupSub(sub) {
+      currentGroupSub = sub;
+      document.querySelectorAll('.group-sub-panel').forEach(el => el.classList.add('hidden'));
+      const activeSub = document.getElementById(`sub-${sub}`);
+      if (activeSub) activeSub.classList.remove('hidden');
+
+      ['bus', 'dining', 'rooms'].forEach(k => {
+        const btn = document.getElementById(`btn-sub-${k}`);
+        if (!btn) return;
+        if (k === sub) {
+          btn.className = 'py-2.5 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm';
+        } else {
+          btn.className = 'py-2.5 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50';
+        }
+      });
+    }
+
     function renderBus(busNum) {
-      document.getElementById('btn-bus-1').className = busNum === 1
-        ? "flex-1 py-2 rounded-xl font-bold text-xs border transition bg-tealLight border-tealMain text-tealMain"
-        : "flex-1 py-2 rounded-xl font-bold text-xs border transition bg-white border-slate-200 text-slate-600";
-      document.getElementById('btn-bus-2').className = busNum === 2
-        ? "flex-1 py-2 rounded-xl font-bold text-xs border transition bg-tealLight border-tealMain text-tealMain"
-        : "flex-1 py-2 rounded-xl font-bold text-xs border transition bg-white border-slate-200 text-slate-600";
+      currentBusNum = busNum;
+      const b1 = document.getElementById('btn-bus-1');
+      const b2 = document.getElementById('btn-bus-2');
+      if (b1 && b2) {
+        b1.className = busNum === 1
+          ? 'flex-1 py-2 rounded-xl text-xs font-bold border transition bg-cyan-600 text-white border-cyan-600 shadow-sm'
+          : 'flex-1 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200';
+        b2.className = busNum === 2
+          ? 'flex-1 py-2 rounded-xl text-xs font-bold border transition bg-cyan-600 text-white border-cyan-600 shadow-sm'
+          : 'flex-1 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200';
+      }
 
-      const list = STAFF_DATA.filter(p => p.bus === busNum);
-      const totalPeople = list.reduce((sum, p) => sum + 1 + p.family, 0);
+      const members = getAllPassengers().filter(p => p.bus === busNum);
+      const container = document.getElementById('busContainer');
+      if (!container) return;
 
-      document.getElementById('busContainer').innerHTML = `
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
-          <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-100">
-            <span class="font-bold text-tealMain text-sm">🚌 第 ${busNum} 車乘客名單</span>
-            <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-medium">共 ${totalPeople} 人</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            ${list.map(p => `
-              <div class="bg-slate-50 rounded-xl p-2.5 flex items-center justify-between border border-slate-100">
-                <div class="font-medium text-sm text-slate-800 flex items-center gap-1 flex-wrap">
-                  <span>${p.name}</span>
-                  ${p.isVeg ? '<span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">素</span>' : ''}
-                </div>
-                ${p.family > 0 ? `<span class="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md font-bold shrink-0">+${p.family}家</span>` : ''}
-              </div>
-            `).join('')}
-          </div>
+      container.innerHTML = `
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+          <div class="text-sm font-bold text-slate-800">🚌 遊覽車第 ${busNum} 車名單</div>
+          <span class="text-xs font-bold text-cyan-700 bg-cyan-50 px-2.5 py-0.5 rounded-full">共 ${members.length} 人</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          ${members.map((m, idx) => `
+            <button type="button" onclick="quickSearch('${m.searchName}')" class="text-left px-2.5 py-2 rounded-xl border text-xs font-medium transition active:scale-95 ${m.isVeg ? 'bg-lime-50 border-lime-200 text-lime-900' : (m.isFamily ? 'bg-amber-50/70 border-amber-200/70 text-amber-900' : 'bg-slate-50 border-slate-100 text-slate-700 hover:bg-tealLight')}">
+              <span class="text-[10px] text-slate-400 mr-1">${idx + 1}.</span><span class="font-bold">${m.displayName}</span>
+            </button>
+          `).join('')}
         </div>
       `;
     }
 
     function renderDining() {
-      const tables = ["第 1 桌", "第 2 桌", "第 3 桌", "第 4 桌", "第 5 桌", "第 6 桌", "第 7 桌", "素食專區"];
+      const container = document.getElementById('diningContainer');
+      if (!container) return;
 
-      document.getElementById('diningContainer').innerHTML = tables.map(tableName => {
-        const isVegTable = tableName === "素食專區";
-        const members = STAFF_DATA.filter(p => p.table === tableName);
-        const count = members.reduce((sum, p) => sum + 1 + p.family, 0);
+      const all = getAllPassengers();
+      const tables = ['第 1 桌', '第 2 桌', '第 3 桌', '第 4 桌', '第 5 桌', '第 6 桌', '第 7 桌', '素食桌'];
 
+      container.innerHTML = tables.map(tableName => {
+        const members = all.filter(p => p.dining === tableName);
+        const isVegTable = tableName === '素食桌';
         return `
-          <div class="bg-white rounded-2xl shadow-sm border ${isVegTable ? 'border-emerald-200' : 'border-slate-100'} overflow-hidden">
-            <div class="${isVegTable ? 'bg-emerald-50 text-emerald-800' : 'bg-tealLight/70 text-tealMain'} px-4 py-2.5 flex justify-between items-center border-b ${isVegTable ? 'border-emerald-100' : 'border-teal-100'}">
-              <span class="font-bold text-sm">${isVegTable ? '🥬 素食專區' : '🍽️ ' + tableName}</span>
-              <span class="text-xs font-semibold opacity-80">${count} 位</span>
+          <div class="bg-white rounded-2xl shadow-sm border ${isVegTable ? 'border-lime-300 bg-lime-50/30' : 'border-slate-100'} p-3.5">
+            <div class="flex items-center justify-between mb-2.5 pb-2 border-b ${isVegTable ? 'border-lime-200' : 'border-slate-100'}">
+              <div class="text-sm font-bold ${isVegTable ? 'text-lime-800' : 'text-slate-800'}">
+                ${isVegTable ? '🥬 素食專區' : '🍽️ ' + tableName}
+              </div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full ${isVegTable ? 'bg-lime-100 text-lime-800' : 'bg-amber-50 text-amber-700'}">${members.length} 人</span>
             </div>
-            <div class="p-3.5 flex flex-wrap gap-2">
-              ${members.map(p => `
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-sm ${isVegTable ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold' : 'bg-slate-50 text-slate-700 border border-slate-200/70'}">
-                  ${p.name}
-                  ${p.family > 0 ? `<span class="text-xs text-amber-700 font-bold">(+${p.family}家)</span>` : ''}
-                </span>
+            <div class="flex flex-wrap gap-1.5">
+              ${members.map(m => `
+                <button type="button" onclick="quickSearch('${m.searchName}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition active:scale-95 ${isVegTable ? 'bg-lime-100/80 border-lime-300 text-lime-900' : (m.isFamily ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-tealLight')}">
+                  ${m.displayName}
+                </button>
               `).join('')}
             </div>
           </div>
@@ -1015,35 +1526,40 @@
     }
 
     function renderRooms(filterType) {
-      ['all', '2', '4'].forEach(key => {
-        const btn = document.getElementById(`btn-room-${key}`);
-        const isMatch = (key === 'all' && filterType === 'all') ||
-                        (key === '2' && filterType === '2人房') ||
-                        (key === '4' && filterType === '4人房');
-        btn.className = isMatch
-          ? "flex-1 py-2 rounded-xl font-bold text-xs border transition bg-tealLight border-tealMain text-tealMain"
-          : "flex-1 py-2 rounded-xl font-bold text-xs border transition bg-white border-slate-200 text-slate-600";
+      currentRoomFilter = filterType;
+      const mapBtn = { 'all': 'btn-room-all', '2人房': 'btn-room-2', '4人房': 'btn-room-4' };
+      Object.entries(mapBtn).forEach(([k, id]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.className = k === filterType
+          ? 'flex-1 py-2 rounded-xl text-xs font-bold border transition bg-tealMain text-white border-tealMain'
+          : 'flex-1 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200';
       });
 
-      const filtered = filterType === 'all'
-        ? ROOMS_DATA
-        : ROOMS_DATA.filter(r => r.type === filterType);
+      const list = filterType === 'all' ? ROOMS_DATA : ROOMS_DATA.filter(r => r.type === filterType);
+      const container = document.getElementById('roomsContainer');
+      if (!container) return;
 
-      document.getElementById('roomsContainer').innerHTML = filtered.map(r => {
-        const isFour = r.type === '4人房';
+      container.innerHTML = list.map(r => {
+        const is4 = r.type === '4人房';
         return `
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 flex flex-col justify-between">
-            <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-50">
-              <span class="text-lg font-bold text-slate-800">${r.room} <span class="text-xs font-normal text-slate-400">號房</span></span>
-              <span class="text-xs font-bold px-2 py-0.5 rounded-md ${isFour ? 'bg-amber-100 text-amber-800' : 'bg-tealLight text-tealMain'}">
-                ${r.type}
-              </span>
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5">
+            <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+              <div class="flex items-center gap-1.5">
+                <span class="text-base font-bold text-tealMain">${r.room} 房</span>
+                ${r.note ? `<span class="text-[10px] text-slate-400">(${r.note})</span>` : ''}
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${is4 ? 'bg-amber-100 text-amber-800' : 'bg-tealLight text-tealMain'}">${r.type}</span>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              ${r.members.map(m => `
-                <span class="text-sm font-medium text-slate-700 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100">${m}</span>
-              `).join('')}
-              ${r.note ? `<span class="text-xs text-amber-700 bg-amber-50 px-2 py-1 rounded-lg border border-amber-100 self-center">${r.note}</span>` : ''}
+              ${r.members.map(m => {
+                const searchKey = m.replace(/家人\s*\d*/, '').trim();
+                return `
+                  <button type="button" onclick="quickSearch('${searchKey}')" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-tealLight border border-slate-200 text-xs font-bold text-slate-700 active:scale-95 transition">
+                    ${m}
+                  </button>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1051,15 +1567,123 @@
     }
 
     // =========================================================================
+    // 🌃 分頁 5：飯店周邊店家
+    // =========================================================================
+    function renderNearby(filterCat) {
+      currentNearbyFilter = filterCat;
+      const btnMap = {
+        'all': 'btn-nearby-all',
+        '便利採買': 'btn-nearby-shop',
+        '逛街夜遊': 'btn-nearby-stroll',
+        '宵夜甜品': 'btn-nearby-food'
+      };
+      Object.entries(btnMap).forEach(([k, id]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.className = k === filterCat
+          ? 'py-2 rounded-xl font-bold text-xs transition bg-tealMain text-white shadow-sm'
+          : 'py-2 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50';
+      });
+
+      const catBadge = {
+        '便利採買': 'bg-sky-100 text-sky-800',
+        '逛街夜遊': 'bg-purple-100 text-purple-800',
+        '宵夜甜品': 'bg-amber-100 text-amber-800'
+      };
+
+      const list = filterCat === 'all' ? NEARBY_PLACES : NEARBY_PLACES.filter(p => p.category === filterCat);
+      const container = document.getElementById('nearbyContainer');
+      if (!container) return;
+
+      container.innerHTML = list.map(p => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${catBadge[p.category] || 'bg-slate-100 text-slate-600'}">${p.category}</span>
+                <span class="text-[11px] font-bold text-tealMain">🚶 ${p.walk}</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-800">${p.name}</h3>
+              <div class="text-[11px] text-slate-400 mt-0.5">🕒 ${p.hours}</div>
+            </div>
+            <a href="${getWalkDirUrl(p.query)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-xl bg-tealLight text-tealMain border border-teal-200 text-xs font-bold active:scale-95 transition">
+              📍 導航
+            </a>
+          </div>
+          <p class="text-xs text-slate-600 mt-2 pt-2 border-t border-slate-100 leading-relaxed">${p.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 📌 分頁 6：互動式必帶物品清單
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      if (!container) return;
+
+      const state = loadChecklistState();
+      let total = 0;
+      let checked = 0;
+
+      container.innerHTML = CHECKLIST_DATA.map(group => {
+        const itemsHtml = group.items.map(item => {
+          total++;
+          const isChecked = !!state[item.id];
+          if (isChecked) checked++;
+          return `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${isChecked ? 'bg-tealLight/60 border-teal-200' : 'bg-slate-50/70 border-slate-100 hover:bg-slate-50'}">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')" class="mt-0.5 w-4 h-4 accent-teal-700 rounded cursor-pointer shrink-0">
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'}">${item.label}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${item.desc}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">${group.group}</div>
+            <div class="space-y-1.5">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      const progressText = document.getElementById('checklistProgressText');
+      const progressBar = document.getElementById('checklistProgressBar');
+      if (progressText) progressText.textContent = `${checked} / ${total}`;
+      if (progressBar) {
+        const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+        progressBar.style.width = `${pct}%`;
+      }
+    }
+
+    function toggleCheckItem(id) {
+      const state = loadChecklistState();
+      state[id] = !state[id];
+      saveChecklistState(state);
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      saveChecklistState({});
+      renderChecklist();
+    }
+
+    // =========================================================================
     // 🚀 頁面初始化
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHomeWeather();
       handleSearch();
       renderTrain('go');
       renderItinerary(0);
       renderBus(1);
       renderDining();
       renderRooms('all');
+      renderNearby('all');
+      renderChecklist();
       fetchLiveWeather();
     });
   </script>
