@@ -187,10 +187,10 @@
       <div id="sub-bus" class="group-sub-panel">
         <div class="flex gap-2 mb-3">
           <button id="btn-bus-1" onclick="renderBus(1)" class="flex-1 py-2 rounded-xl text-xs font-bold border transition bg-cyan-600 text-white border-cyan-600 shadow-sm">
-            第 1 車（33 人）
+            第 1 車｜KAA2690 (33人)
           </button>
           <button id="btn-bus-2" onclick="renderBus(2)" class="flex-1 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200">
-            第 2 車（33 人）
+            第 2 車｜KAA2691 (33人)
           </button>
         </div>
         <div id="busContainer" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4"></div>
@@ -395,519 +395,494 @@
     let currentRoomFilter = 'all';
     let currentNearbyFilter = 'all';
 
+    // 遊覽車車號對照表
+    const BUS_PLATES = {
+      1: 'KAA2690',
+      2: 'KAA2691'
+    };
+
     // =========================================================================
     // 1. 台東 3 日天氣預報資料（含即時 API 備援）
     // =========================================================================
     const WEATHER_DATA = [
       {
         date: '2026-12-25',
-        label: '12/25 (五)',
-        dayTitle: 'Day 1',
+        shortDate: '12/25 (五)',
+        dayLabel: 'Day 1',
         icon: '🌦️',
-        desc: '陰時多雲偶陣雨',
+        desc: '多雲短暫陣雨',
         min: 18,
-        max: 23,
-        pop: 50,
-        tip: '鋒面通過偶有短暫雨，伯朗大道與初鹿牧場建議攜帶輕便摺疊傘與薄風衣。'
+        max: 24,
+        rain: 50,
+        tip: '鋒面通過偶有短暫陣雨，建議隨身攜帶摺疊傘與薄長袖外套，池上騎車較涼爽。'
       },
       {
         date: '2026-12-26',
-        label: '12/26 (六)',
-        dayTitle: 'Day 2',
-        icon: '☁️',
-        desc: '多雲轉涼・風大',
+        shortDate: '12/26 (六)',
+        dayLabel: 'Day 2',
+        icon: '⛅',
+        desc: '多雲時陰偏涼',
         min: 15,
         max: 20,
-        pop: 20,
-        tip: '冷空氣南下，三仙台與東海岸海風較強，請穿防風厚外套並配戴帽子或圍巾。'
+        rain: 20,
+        tip: '冷空氣南下明顯轉涼，三仙台與東海岸海風偏強，務必穿著防風厚外套並攜帶帽子或圍巾。'
       },
       {
         date: '2026-12-27',
-        label: '12/27 (日)',
-        dayTitle: 'Day 3',
-        icon: '⛅',
-        desc: '多雲時晴・偏冷',
-        min: 14,
-        max: 20,
-        pop: 10,
-        tip: '清晨偏冷、白天轉乾冷，多良車站海風大，建議洋蔥式穿搭與好走運動鞋。'
+        shortDate: '12/27 (日)',
+        dayLabel: 'Day 3',
+        icon: '🌤️',
+        desc: '多雲時晴偏冷',
+        min: 15,
+        max: 21,
+        rain: 10,
+        tip: '早晚偏冷、白天偶見陽光，多良車站靠海風大，建議採洋蔥式穿搭方便穿脫。'
       }
     ];
 
     // =========================================================================
-    // 2. 66 位同仁與同行家人完整名單（名稱已統一為 督導 / 總監 / 家人）
+    // 2. 同仁與同行家人完整名單（共 66 人｜名稱已統一為督導、總監、家人）
     // =========================================================================
     const STAFF_DATA = [
+      // --- 第 1 車 (KAA2690) ---
       {
-        name: '鍾季達', bus: 1, dining: '第 6 桌', room: '907',
+        name: '鍾季達', aliases: [], bus: 1, dining: '第 6 桌', room: '907', isVeg: false,
         goSeat: '10車 50號(靠窗)', backSeat: '11車 4號(靠走道)', families: []
       },
       {
-        name: '范鈺', bus: 1, dining: '第 6 桌', room: '602',
+        name: '范鈺', aliases: [], bus: 1, dining: '第 6 桌', room: '602', isVeg: false,
         goSeat: '10車 37號(靠窗)', backSeat: '11車 14號(靠窗)', families: []
       },
       {
-        name: '張瑋純', bus: 1, dining: '第 6 桌', room: '602',
+        name: '張瑋純', aliases: [], bus: 1, dining: '第 6 桌', room: '602', isVeg: false,
         goSeat: '10車 39號(靠走道)', backSeat: '11車 16號(靠走道)', families: []
       },
       {
-        name: '鄭憶萍', bus: 1, dining: '第 6 桌', room: '602',
+        name: '鄭憶萍', aliases: [], bus: 1, dining: '第 6 桌', room: '602', isVeg: false,
         goSeat: '10車 40號(靠走道)', backSeat: '11車 15號(靠走道)', families: []
       },
       {
-        name: '王妍晞', bus: 1, dining: '第 6 桌', room: '815',
+        name: '王妍晞', aliases: [], bus: 1, dining: '第 6 桌', room: '815', isVeg: false,
         goSeat: '10車 33號(靠窗)', backSeat: '11車 17號(靠窗)',
         families: [
-          { name: '王妍晞家人', bus: 1, dining: '第 6 桌', room: '815', goSeat: '10車 35號(靠走道)', backSeat: '11車 19號(靠走道)' }
+          { label: '王妍晞家人', bus: 1, dining: '第 6 桌', room: '815', goSeat: '10車 35號(靠走道)', backSeat: '11車 19號(靠走道)' }
         ]
       },
       {
-        name: '卓逸卉', bus: 1, dining: '第 7 桌', room: '908',
+        name: '卓逸卉', aliases: [], bus: 1, dining: '第 7 桌', room: '908', isVeg: false,
         goSeat: '10車 25號(靠窗)', backSeat: '11車 21號(靠窗)', families: []
       },
       {
-        name: '李雅惠', bus: 1, dining: '第 7 桌', room: '708',
+        name: '李雅惠', aliases: [], bus: 1, dining: '第 7 桌', room: '708', isVeg: false,
         goSeat: '10車 29號(靠窗)', backSeat: '11車 22號(靠窗)',
         families: [
-          { name: '李雅惠家人', bus: 1, dining: '第 7 桌', room: '708', goSeat: '10車 31號(靠走道)', backSeat: '11車 24號(靠走道)' }
+          { label: '李雅惠家人', bus: 1, dining: '第 7 桌', room: '708', goSeat: '10車 31號(靠走道)', backSeat: '11車 24號(靠走道)' }
         ]
       },
       {
-        name: '簡辰潔', bus: 1, dining: '素食桌', room: '908', isVeg: true,
+        name: '簡辰潔', aliases: ['素食'], bus: 1, dining: '素食桌', room: '908', isVeg: true,
         goSeat: '10車 27號(靠走道)', backSeat: '11車 23號(靠走道)', families: []
       },
       {
-        name: '張珈瑜', bus: 1, dining: '第 7 桌', room: '709',
+        name: '張珈瑜', aliases: [], bus: 1, dining: '第 7 桌', room: '709', isVeg: false,
         goSeat: '10車 30號(靠窗)', backSeat: '11車 25號(靠窗)',
         families: [
-          { name: '張珈瑜家人', bus: 1, dining: '第 7 桌', room: '709', goSeat: '10車 32號(靠走道)', backSeat: '11車 27號(靠走道)' }
+          { label: '張珈瑜家人', bus: 1, dining: '第 7 桌', room: '709', goSeat: '10車 32號(靠走道)', backSeat: '11車 27號(靠走道)' }
         ]
       },
       {
-        name: '洪怡婷', bus: 1, dining: '第 7 桌', room: '711',
+        name: '洪怡婷', aliases: [], bus: 1, dining: '第 7 桌', room: '711', isVeg: false,
         goSeat: '10車 28號(靠走道)', backSeat: '11車 26號(靠窗)',
         families: [
-          { name: '洪怡婷家人', bus: 1, dining: '第 7 桌', room: '711', goSeat: '10車 26號(靠窗)', backSeat: '11車 28號(靠走道)' }
+          { label: '洪怡婷家人', bus: 1, dining: '第 7 桌', room: '711', goSeat: '10車 26號(靠窗)', backSeat: '11車 28號(靠走道)' }
         ]
       },
       {
-        name: '蘇配乾', bus: 1, dining: '第 6 桌', room: '901',
+        name: '蘇配乾', aliases: [], bus: 1, dining: '第 6 桌', room: '901', isVeg: false,
         goSeat: '10車 49號(靠窗)', backSeat: '11車 3號(靠走道)', families: []
       },
       {
-        name: '林均穗', bus: 1, dining: '第 5 桌', room: '302',
+        name: '林均穗', aliases: [], bus: 1, dining: '第 5 桌', room: '302', isVeg: false,
         goSeat: '10車 45號(靠窗)', backSeat: '11車 5號(靠窗)',
         families: [
-          { name: '林均穗家人 1', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 47號(靠走道)', backSeat: '11車 7號(靠走道)' },
-          { name: '林均穗家人 2', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 48號(靠走道)', backSeat: '11車 8號(靠走道)' },
-          { name: '林均穗家人 3', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 46號(靠窗)', backSeat: '11車 6號(靠窗)' }
+          { label: '林均穗家人 1', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 46號(靠窗)', backSeat: '11車 6號(靠窗)' },
+          { label: '林均穗家人 2', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 47號(靠走道)', backSeat: '11車 7號(靠走道)' },
+          { label: '林均穗家人 3', bus: 1, dining: '第 5 桌', room: '302', goSeat: '10車 48號(靠走道)', backSeat: '11車 8號(靠走道)' }
         ]
       },
       {
-        name: '梁椀雯', bus: 1, dining: '第 5 桌', room: '502',
+        name: '梁椀雯', aliases: [], bus: 1, dining: '第 5 桌', room: '502', isVeg: false,
         goSeat: '10車 41號(靠窗)', backSeat: '11車 9號(靠窗)',
         families: [
-          { name: '梁椀雯家人 1', bus: 1, dining: '第 5 桌', room: '502', goSeat: '10車 43號(靠走道)', backSeat: '11車 11號(靠走道)' },
-          { name: '梁椀雯家人 2', bus: 1, dining: '第 5 桌', room: '502', goSeat: '10車 44號(靠走道)', backSeat: '11車 10號(靠窗)' }
+          { label: '梁椀雯家人 1', bus: 1, dining: '第 5 桌', room: '502', goSeat: '10車 43號(靠走道)', backSeat: '11車 10號(靠窗)' },
+          { label: '梁椀雯家人 2', bus: 1, dining: '第 5 桌', room: '502', goSeat: '10車 44號(靠走道)', backSeat: '11車 11號(靠走道)' }
         ]
       },
       {
-        name: '蔣克佑', bus: 1, dining: '第 6 桌', room: '907',
+        name: '蔣克佑', aliases: [], bus: 1, dining: '第 6 桌', room: '907', isVeg: false,
         goSeat: '10車 52號(靠走道)', backSeat: '11車 2號(靠窗)', families: []
       },
       {
-        name: '師嘉瑀', bus: 1, dining: '第 5 桌', room: '909',
+        name: '師嘉瑀', aliases: [], bus: 1, dining: '第 5 桌', room: '909', isVeg: false,
         goSeat: '10車 38號(靠窗)', backSeat: '11車 12號(靠走道)', families: []
       },
       {
-        name: '傅秀卿', bus: 1, dining: '第 5 桌', room: '909',
+        name: '傅秀卿', aliases: [], bus: 1, dining: '第 5 桌', room: '909', isVeg: false,
         goSeat: '10車 42號(靠窗)', backSeat: '11車 13號(靠窗)', families: []
       },
       {
-        name: '周彥廷', bus: 1, dining: '第 6 桌', room: '901',
+        name: '周彥廷', aliases: ['領隊'], bus: 1, dining: '第 6 桌', room: '901', isVeg: false,
         goSeat: '10車 51號(靠走道)', backSeat: '11車 1號(靠窗)', families: []
       },
       {
-        name: '羅筱筠', bus: 1, dining: '第 7 桌', room: '717',
+        name: '羅筱筠', aliases: [], bus: 1, dining: '第 7 桌', room: '717', isVeg: false,
         goSeat: '10車 34號(靠窗)', backSeat: '11車 18號(靠窗)',
         families: [
-          { name: '羅筱筠家人', bus: 1, dining: '第 7 桌', room: '717', goSeat: '10車 36號(靠走道)', backSeat: '11車 20號(靠走道)' }
+          { label: '羅筱筠家人', bus: 1, dining: '第 7 桌', room: '717', goSeat: '10車 36號(靠走道)', backSeat: '11車 20號(靠走道)' }
         ]
       },
       {
-        name: '總監', aliases: ['陳柏健'], bus: 1, dining: '第 1 桌', room: '715',
+        name: '總監', aliases: ['陳柏健'], bus: 1, dining: '第 1 桌', room: '715', isVeg: false,
         goSeat: '未列於團票名單', backSeat: '未列於團票名單',
         families: [
-          { name: '總監家人 1', bus: 1, dining: '第 1 桌', room: '713', goSeat: '未列於團票名單', backSeat: '未列於團票名單' },
-          { name: '總監家人 2', bus: 1, dining: '第 1 桌', room: '713', goSeat: '未列於團票名單', backSeat: '未列於團票名單' }
+          { label: '總監家人 1', bus: 1, dining: '第 1 桌', room: '713', goSeat: '未列於團票名單', backSeat: '未列於團票名單' },
+          { label: '總監家人 2', bus: 1, dining: '第 1 桌', room: '713', goSeat: '未列於團票名單', backSeat: '未列於團票名單' }
         ]
       },
       {
-        name: '歐良貞', bus: 1, dining: '第 1 桌', room: '715',
+        name: '歐良貞', aliases: [], bus: 1, dining: '第 1 桌', room: '715', isVeg: false,
         goSeat: '未列於團票名單', backSeat: '未列於團票名單', families: []
       },
       {
-        name: '督導', aliases: ['吳立泰'], bus: 1, dining: '第 1 桌', room: '801',
+        name: '督導', aliases: ['吳立泰', '總領隊'], bus: 1, dining: '第 1 桌', room: '801', isVeg: false,
         goSeat: '9車 43號(靠走道)', backSeat: '11車 49號(靠窗)', families: []
       },
+
+      // --- 第 2 車 (KAA2691) ---
       {
-        name: '林靜慧', bus: 2, dining: '第 4 桌', room: '202',
+        name: '林靜慧', aliases: [], bus: 2, dining: '第 4 桌', room: '202', isVeg: false,
         goSeat: '10車 5號(靠窗)', backSeat: '12車 1號(靠窗)', families: []
       },
       {
-        name: '洪雯陵', bus: 2, dining: '第 4 桌', room: '202',
+        name: '洪雯陵', aliases: [], bus: 2, dining: '第 4 桌', room: '202', isVeg: false,
         goSeat: '10車 7號(靠走道)', backSeat: '12車 2號(靠窗)', families: []
       },
       {
-        name: '廖珮君', bus: 2, dining: '第 4 桌', room: '817',
+        name: '廖珮君', aliases: [], bus: 2, dining: '第 4 桌', room: '817', isVeg: false,
         goSeat: '10車 2號(靠窗)', backSeat: '12車 6號(靠窗)',
         families: [
-          { name: '廖珮君家人 1', bus: 2, dining: '第 4 桌', room: '817', goSeat: '10車 4號(靠走道)', backSeat: '12車 8號(靠走道)' },
-          { name: '廖珮君家人 2', bus: 2, dining: '第 4 桌', room: '817', goSeat: '10車 6號(靠窗)', backSeat: '12車 11號(靠走道)' }
+          { label: '廖珮君家人 1', bus: 2, dining: '第 4 桌', room: '817', goSeat: '10車 4號(靠走道)', backSeat: '12車 8號(靠走道)' },
+          { label: '廖珮君家人 2', bus: 2, dining: '第 4 桌', room: '817', goSeat: '10車 6號(靠窗)', backSeat: '12車 11號(靠走道)' }
         ]
       },
       {
-        name: '吳家怡', bus: 2, dining: '第 4 桌', room: '818',
+        name: '吳家怡', aliases: [], bus: 2, dining: '第 4 桌', room: '818', isVeg: false,
         goSeat: '10車 12號(靠走道)', backSeat: '12車 5號(靠窗)',
         families: [
-          { name: '吳家怡家人', bus: 2, dining: '第 4 桌', room: '818', goSeat: '10車 10號(靠窗)', backSeat: '12車 7號(靠走道)' }
+          { label: '吳家怡家人', bus: 2, dining: '第 4 桌', room: '818', goSeat: '10車 10號(靠窗)', backSeat: '12車 7號(靠走道)' }
         ]
       },
       {
-        name: '潘亞絹', bus: 2, dining: '第 4 桌', room: '202',
+        name: '潘亞絹', aliases: [], bus: 2, dining: '第 4 桌', room: '202', isVeg: false,
         goSeat: '10車 9號(靠窗)', backSeat: '12車 3號(靠走道)', families: []
       },
       {
-        name: '王靖婷', bus: 2, dining: '第 4 桌', room: '202',
+        name: '王靖婷', aliases: [], bus: 2, dining: '第 4 桌', room: '202', isVeg: false,
         goSeat: '10車 11號(靠走道)', backSeat: '12車 4號(靠走道)', families: []
       },
       {
-        name: '顧晶云', bus: 2, dining: '第 2 桌', room: '808',
+        name: '顧晶云', aliases: [], bus: 2, dining: '第 2 桌', room: '808', isVeg: false,
         goSeat: '10車 21號(靠窗)', backSeat: '11車 29號(靠窗)',
         families: [
-          { name: '顧晶云家人', bus: 2, dining: '第 2 桌', room: '808', goSeat: '10車 23號(靠走道)', backSeat: '11車 31號(靠走道)' }
+          { label: '顧晶云家人', bus: 2, dining: '第 2 桌', room: '808', goSeat: '10車 23號(靠走道)', backSeat: '11車 31號(靠走道)' }
         ]
       },
       {
-        name: '李桂玉', bus: 2, dining: '第 3 桌', room: '807',
+        name: '李桂玉', aliases: [], bus: 2, dining: '第 3 桌', room: '807', isVeg: false,
         goSeat: '10車 13號(靠窗)', backSeat: '11車 33號(靠窗)', families: []
       },
       {
-        name: '施金廷', bus: 2, dining: '第 3 桌', room: '807',
+        name: '施金廷', aliases: [], bus: 2, dining: '第 3 桌', room: '807', isVeg: false,
         goSeat: '10車 15號(靠走道)', backSeat: '11車 34號(靠窗)', families: []
       },
       {
-        name: '楊淳雅', bus: 2, dining: '第 3 桌', room: '702',
+        name: '楊淳雅', aliases: [], bus: 2, dining: '第 3 桌', room: '702', isVeg: false,
         goSeat: '10車 20號(靠走道)', backSeat: '11車 37號(靠窗)',
         families: [
-          { name: '楊淳雅家人 1', bus: 2, dining: '第 3 桌', room: '811', goSeat: '10車 17號(靠窗)', backSeat: '11車 38號(靠窗)' },
-          { name: '楊淳雅家人 2', bus: 2, dining: '第 3 桌', room: '811', goSeat: '10車 19號(靠走道)', backSeat: '11車 40號(靠走道)' }
+          { label: '楊淳雅家人 1', bus: 2, dining: '第 3 桌', room: '811', goSeat: '10車 17號(靠窗)', backSeat: '11車 38號(靠窗)' },
+          { label: '楊淳雅家人 2', bus: 2, dining: '第 3 桌', room: '811', goSeat: '10車 19號(靠走道)', backSeat: '11車 40號(靠走道)' }
         ]
       },
       {
-        name: '蕭家瑀', bus: 2, dining: '第 3 桌', room: '702',
+        name: '蕭家瑀', aliases: [], bus: 2, dining: '第 3 桌', room: '702', isVeg: false,
         goSeat: '10車 14號(靠窗)', backSeat: '11車 35號(靠走道)', families: []
       },
       {
-        name: '晏嘉均', bus: 2, dining: '第 3 桌', room: '702',
+        name: '晏嘉均', aliases: [], bus: 2, dining: '第 3 桌', room: '702', isVeg: false,
         goSeat: '10車 18號(靠窗)', backSeat: '11車 36號(靠走道)', families: []
       },
       {
-        name: '黃聲娣', bus: 2, dining: '第 3 桌', room: '702',
+        name: '黃聲娣', aliases: [], bus: 2, dining: '第 3 桌', room: '702', isVeg: false,
         goSeat: '10車 16號(靠走道)', backSeat: '11車 39號(靠走道)', families: []
       },
       {
-        name: '李雪榕', bus: 2, dining: '第 3 桌', room: '813',
+        name: '李雪榕', aliases: [], bus: 2, dining: '第 3 桌', room: '813', isVeg: false,
         goSeat: '10車 22號(靠窗)', backSeat: '11車 41號(靠窗)',
         families: [
-          { name: '李雪榕家人', bus: 2, dining: '第 3 桌', room: '813', goSeat: '10車 24號(靠走道)', backSeat: '11車 43號(靠走道)' }
+          { label: '李雪榕家人', bus: 2, dining: '第 3 桌', room: '813', goSeat: '10車 24號(靠走道)', backSeat: '11車 43號(靠走道)' }
         ]
       },
       {
-        name: '鍾存貞', bus: 2, dining: '第 2 桌', room: '806',
+        name: '鍾存貞', aliases: [], bus: 2, dining: '第 2 桌', room: '806', isVeg: false,
         goSeat: '9車 52號(靠走道)', backSeat: '未列於團票名單',
         families: [
-          { name: '鍾存貞家人', bus: 2, dining: '第 2 桌', room: '806', goSeat: '9車 50號(靠窗)', backSeat: '未列於團票名單' }
+          { label: '鍾存貞家人', bus: 2, dining: '第 2 桌', room: '806', goSeat: '9車 50號(靠窗)', backSeat: '未列於團票名單' }
         ]
       },
       {
-        name: '高美華', bus: 2, dining: '第 2 桌', room: '802',
+        name: '高美華', aliases: [], bus: 2, dining: '第 2 桌', room: '802', isVeg: false,
         goSeat: '9車 45號(靠窗)', backSeat: '11車 45號(靠窗)',
         families: [
-          { name: '高美華家人 1', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 47號(靠走道)', backSeat: '11車 47號(靠走道)' },
-          { name: '高美華家人 2', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 48號(靠走道)', backSeat: '11車 48號(靠走道)' },
-          { name: '高美華家人 3', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 46號(靠窗)', backSeat: '11車 46號(靠窗)' }
+          { label: '高美華家人 1', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 46號(靠窗)', backSeat: '11車 46號(靠窗)' },
+          { label: '高美華家人 2', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 47號(靠走道)', backSeat: '11車 47號(靠走道)' },
+          { label: '高美華家人 3', bus: 2, dining: '第 2 桌', room: '802', goSeat: '9車 48號(靠走道)', backSeat: '11車 48號(靠走道)' }
         ]
       },
       {
-        name: '廖梓涵', bus: 2, dining: '第 2 桌', room: '809',
+        name: '廖梓涵', aliases: [], bus: 2, dining: '第 2 桌', room: '809', isVeg: false,
         goSeat: '9車 49號(靠窗)', backSeat: '未列於團票名單', families: []
       },
       {
-        name: '賴湘陵', bus: 2, dining: '素食桌', room: '809', isVeg: true,
+        name: '賴湘陵', aliases: ['素食'], bus: 2, dining: '素食桌', room: '809', isVeg: true,
         goSeat: '9車 51號(靠走道)', backSeat: '11車 42號(靠窗)', families: []
       },
       {
-        name: '盧秋菊', bus: 2, dining: '第 1 桌', room: '906',
+        name: '盧秋菊', aliases: [], bus: 2, dining: '第 1 桌', room: '906', isVeg: false,
         goSeat: '10車 1號(靠窗)', backSeat: '11車 50號(靠窗)', families: []
       },
       {
-        name: '林玉芬', bus: 2, dining: '第 1 桌', room: '906',
+        name: '林玉芬', aliases: [], bus: 2, dining: '第 1 桌', room: '906', isVeg: false,
         goSeat: '10車 3號(靠走道)', backSeat: '11車 52號(靠走道)', families: []
       },
       {
-        name: '祁貴梅', bus: 2, dining: '第 1 桌', room: '701',
+        name: '祁貴梅', aliases: [], bus: 2, dining: '第 1 桌', room: '701', isVeg: false,
         goSeat: '未列於團票名單', backSeat: '11車 30號(靠窗)',
         families: [
-          { name: '祁貴梅家人', bus: 2, dining: '第 1 桌', room: '701', goSeat: '未列於團票名單', backSeat: '11車 32號(靠走道)' }
+          { label: '祁貴梅家人', bus: 2, dining: '第 1 桌', room: '701', goSeat: '未列於團票名單', backSeat: '11車 32號(靠走道)' }
         ]
       }
     ];
 
     // =========================================================================
-    // 3. 住宿分房資料（鮪魚家族飯店臺東館｜28 間房）
+    // 3. 鮪魚家族飯店臺東館 住宿分房總表（28 間：22 間 2人房 / 6 間 4人房）
     // =========================================================================
     const ROOMS_DATA = [
-      { room: '701', type: '2人房', members: ['祁貴梅', '祁貴梅家人'] },
-      { room: '708', type: '2人房', members: ['李雅惠', '李雅惠家人'] },
-      { room: '709', type: '2人房', members: ['張珈瑜', '張珈瑜家人'] },
-      { room: '711', type: '2人房', members: ['洪怡婷', '洪怡婷家人'] },
+      // 2人房 (22)
+      { room: '701', type: '2人房', members: ['祁貴梅', '祁貴梅家人'], note: '' },
+      { room: '708', type: '2人房', members: ['李雅惠', '李雅惠家人'], note: '' },
+      { room: '709', type: '2人房', members: ['張珈瑜', '張珈瑜家人'], note: '' },
+      { room: '711', type: '2人房', members: ['洪怡婷', '洪怡婷家人'], note: '' },
       { room: '713', type: '2人房', members: ['總監家人 1', '總監家人 2'], note: '總監家人房' },
-      { room: '715', type: '2人房', members: ['總監', '歐良貞'] },
-      { room: '717', type: '2人房', members: ['羅筱筠', '羅筱筠家人'] },
+      { room: '715', type: '2人房', members: ['總監', '歐良貞'], note: '' },
+      { room: '717', type: '2人房', members: ['羅筱筠', '羅筱筠家人'], note: '' },
       { room: '801', type: '2人房', members: ['督導'], note: '單人入住' },
-      { room: '806', type: '2人房', members: ['鍾存貞', '鍾存貞家人'] },
-      { room: '807', type: '2人房', members: ['李桂玉', '施金廷'] },
-      { room: '808', type: '2人房', members: ['顧晶云', '顧晶云家人'] },
-      { room: '809', type: '2人房', members: ['廖梓涵', '賴湘陵'] },
+      { room: '806', type: '2人房', members: ['鍾存貞', '鍾存貞家人'], note: '' },
+      { room: '807', type: '2人房', members: ['李桂玉', '施金廷'], note: '' },
+      { room: '808', type: '2人房', members: ['顧晶云', '顧晶云家人'], note: '' },
+      { room: '809', type: '2人房', members: ['廖梓涵', '賴湘陵'], note: '' },
       { room: '811', type: '2人房', members: ['楊淳雅家人 1', '楊淳雅家人 2'], note: '楊淳雅家人房' },
-      { room: '813', type: '2人房', members: ['李雪榕', '李雪榕家人'] },
-      { room: '815', type: '2人房', members: ['王妍晞', '王妍晞家人'] },
-      { room: '817', type: '2人房', members: ['廖珮君', '廖珮君家人 1', '廖珮君家人 2'], note: '含幼童同行' },
-      { room: '818', type: '2人房', members: ['吳家怡', '吳家怡家人'] },
-      { room: '901', type: '2人房', members: ['周彥廷', '蘇配乾'] },
-      { room: '906', type: '2人房', members: ['盧秋菊', '林玉芬'] },
-      { room: '907', type: '2人房', members: ['鍾季達', '蔣克佑'] },
-      { room: '908', type: '2人房', members: ['卓逸卉', '簡辰潔'] },
-      { room: '909', type: '2人房', members: ['師嘉瑀', '傅秀卿'] },
-      { room: '202', type: '4人房', members: ['林靜慧', '洪雯陵', '潘亞絹', '王靖婷'] },
-      { room: '302', type: '4人房', members: ['林均穗', '林均穗家人 1', '林均穗家人 2', '林均穗家人 3'] },
-      { room: '502', type: '4人房', members: ['梁椀雯', '梁椀雯家人 1', '梁椀雯家人 2'] },
-      { room: '602', type: '4人房', members: ['范鈺', '張瑋純', '鄭憶萍'] },
-      { room: '702', type: '4人房', members: ['蕭家瑀', '晏嘉均', '黃聲娣', '楊淳雅'] },
-      { room: '802', type: '4人房', members: ['高美華', '高美華家人 1', '高美華家人 2', '高美華家人 3'] }
+      { room: '813', type: '2人房', members: ['李雪榕', '李雪榕家人'], note: '' },
+      { room: '815', type: '2人房', members: ['王妍晞', '王妍晞家人'], note: '' },
+      { room: '817', type: '2人房', members: ['廖珮君', '廖珮君家人 1', '廖珮君家人 2'], note: '含 6 歲以下' },
+      { room: '818', type: '2人房', members: ['吳家怡', '吳家怡家人'], note: '' },
+      { room: '901', type: '2人房', members: ['周彥廷', '蘇配乾'], note: '' },
+      { room: '906', type: '2人房', members: ['盧秋菊', '林玉芬'], note: '' },
+      { room: '907', type: '2人房', members: ['鍾季達', '蔣克佑'], note: '' },
+      { room: '908', type: '2人房', members: ['卓逸卉', '簡辰潔'], note: '' },
+      { room: '909', type: '2人房', members: ['師嘉瑀', '傅秀卿'], note: '' },
+      // 4人房 (6)
+      { room: '202', type: '4人房', members: ['林靜慧', '洪雯陵', '潘亞絹', '王靖婷'], note: '' },
+      { room: '302', type: '4人房', members: ['林均穗', '林均穗家人 1', '林均穗家人 2', '林均穗家人 3'], note: '' },
+      { room: '502', type: '4人房', members: ['梁椀雯', '梁椀雯家人 1', '梁椀雯家人 2'], note: '' },
+      { room: '602', type: '4人房', members: ['范鈺', '張瑋純', '鄭憶萍'], note: '' },
+      { room: '702', type: '4人房', members: ['蕭家瑀', '晏嘉均', '黃聲娣', '楊淳雅'], note: '' },
+      { room: '802', type: '4人房', members: ['高美華', '高美華家人 1', '高美華家人 2', '高美華家人 3'], note: '' }
     ];
 
     // =========================================================================
-    // 4. 三天兩夜完整行程資料
+    // 4. 三天兩夜詳細行程（12/25 – 12/27）
     // =========================================================================
     const ITINERARY_DATA = [
       // Day 1: 12/25 (五)
       [
-        { time: '07:40', type: '交通', title: '自行前往松山火車站', note: '請預留時間領票與購買早餐；請攜帶個人證件（身分證、健保卡、敬老卡...）。', mapQuery: '松山車站' },
-        { time: '08:02-11:54', type: '交通', title: '搭乘台鐵 410 次（松山 → 池上）', note: '訂單號 B000753816（9車 / 10車），車程約 3 小時 52 分。', mapQuery: '池上車站' },
-        { time: '12:00-13:00', type: '餐飲', title: '午餐｜米舖客家小館', note: '依分組桌次入座（素食同仁請至素食專區）。', mapQuery: '台東池上 米舖客家小館' },
-        { time: '13:20-15:00', type: '景點', title: '伯朗大道（電動車漫遊）', note: '田園風光與金城武樹拍照打卡，請留意行車安全與防風。', mapQuery: '台東池上 伯朗大道' },
-        { time: '16:00-17:00', type: '景點', title: '初鹿牧場', note: '餵食乳牛、品嚐鮮奶霜淇淋與草原散步。', mapQuery: '台東 初鹿牧場' },
-        { time: '17:00-18:30', type: '餐飲', title: '晚餐｜台東原生應用植物園', note: '享用健康養生汆燙鍋與在地藥草料理。', mapQuery: '台東原生應用植物園' },
-        { time: '19:00', type: '住宿', title: '入住鮪魚家族飯店臺東館', note: '請記得自備個人盥洗用品；晚間可點選「飯店周邊」逛街吃宵夜！', mapQuery: '鮪魚家族飯店臺東館' }
+        { time: '07:40', type: '交通', title: '自行前往松山火車站集合', note: '請準時抵達並攜帶個人證件（身分證、健保卡、敬老卡...），建議先買好早餐帶上火車享用。', mapQuery: '松山火車站' },
+        { time: '08:02-11:54', type: '交通', title: '搭乘台鐵 410 次（松山 → 池上）', note: '新自強 EMU3000，本團位於 9 車與 10 車（訂單單號 B000753816）。', mapQuery: '池上火車站' },
+        { time: '12:00-13:00', type: '餐飲', title: '午餐：米舖客家小館', note: '品嚐池上在地客家料理，請依「分組總表」用餐桌次入座（含素食專區）。', mapQuery: '台東 池上 米舖客家小館' },
+        { time: '13:20-15:00', type: '景點', title: '伯朗大道（電動車漫遊）', note: '騎乘電動車欣賞縱谷稻田風光與金城武樹，注意行車安全與保暖。', mapQuery: '台東 池上 伯朗大道' },
+        { time: '16:00-17:00', type: '景點', title: '初鹿牧場', note: '大片草原散步、與乳牛互動，推薦品嚐鮮奶霜淇淋與鮮乳。', mapQuery: '台東 初鹿牧場' },
+        { time: '17:00-18:30', type: '餐飲', title: '晚餐：台東原生應用植物園', note: '享用健康養生藥草汆燙鍋，依分組桌次入座。', mapQuery: '台東原生應用植物園' },
+        { time: '19:00', type: '住宿', title: '入住飯店：鮪魚家族飯店臺東館', note: '辦理入住與領取房卡，晚上可步行逛鐵花村、好樂迪或台東市區（詳見「飯店周邊」）。', mapQuery: '鮪魚家族飯店臺東館' }
       ],
       // Day 2: 12/26 (六)
       [
-        { time: '08:30', type: '交通', title: '飯店大廳集合出發', note: '請依遊覽車第 1 車 / 第 2 車準時上車，東海岸風大記得帶防風外套。', mapQuery: '鮪魚家族飯店臺東館' },
+        { time: '08:30', type: '交通', title: '飯店大廳集合出發', note: '請依遊覽車第 1 車 (KAA2690) / 第 2 車 (KAA2691) 準時上車，東海岸風大記得帶防風外套。', mapQuery: '鮪魚家族飯店臺東館' },
         { time: '09:00-09:30', type: '景點', title: '水往上流遊憩區', note: '奇特地形視覺奇觀，輕鬆散步拍照。', mapQuery: '台東 水往上流遊憩區' },
-        { time: '10:20-11:20', type: '景點', title: '三仙台風景區', note: '八拱跨海步橋與太平洋海景，海風強勁請注意保暖。', mapQuery: '台東 三仙台' },
-        { time: '11:30-13:00', type: '餐飲', title: '午餐｜成功漁港海鮮料理', note: '品嚐東海岸新鮮漁獲，依桌次入座。', mapQuery: '台東 成功漁港' },
-        { time: '13:20-14:30', type: '景點', title: '都歷遊客中心 & 阿美族民俗中心', note: '14:00 準時欣賞精彩阿美族傳統歌舞演出！', mapQuery: '阿美族民俗中心' },
-        { time: '15:50-17:00', type: '景點', title: '國立臺灣史前文化博物館', note: '探索台灣史前文物與南島文化展廳。', mapQuery: '國立臺灣史前文化博物館' },
-        { time: '17:30-18:30', type: '餐飲', title: '晚餐｜原始部落山地美食', note: '品嚐桶仔雞、烤魚等原住民風味合菜。', mapQuery: '台東 原始部落山地美食' },
-        { time: '19:00-20:00', type: '景點', title: '台東觀光夜市自由逛街', note: '正氣路美食一條街，逛完返回鮪魚家族飯店休息。', mapQuery: '臺東觀光夜市' }
+        { time: '10:20-11:20', type: '景點', title: '三仙台風景區', note: '欣賞經典八拱跨海步橋與礫石海灘，海風較大請留意保暖。', mapQuery: '台東 三仙台' },
+        { time: '11:30-13:00', type: '餐飲', title: '午餐：成功漁港', note: '享用東海岸新鮮海味料理，依分組桌次入座。', mapQuery: '台東 成功漁港' },
+        { time: '13:20-14:30', type: '景點', title: '都歷遊客中心 & 阿美族民俗中心', note: '14:00 準時欣賞精彩的阿美族樂舞演出，並可遠眺太平洋海景。', mapQuery: '阿美族民俗中心' },
+        { time: '15:50-17:00', type: '景點', title: '國立臺灣史前文化博物館', note: '認識台灣史前與南島文化，館內溫暖舒適適合輕鬆參觀。', mapQuery: '國立臺灣史前文化博物館' },
+        { time: '17:30-18:30', type: '餐飲', title: '晚餐：原始部落山地美食', note: '品嚐人氣原住民炭烤與山地風味合菜，依分組桌次入座。', mapQuery: '台東 原始部落山地美食' },
+        { time: '19:00-20:00', type: '景點', title: '逛夜市（台東觀光夜市）', note: '週六正氣路夜市超熱鬧，自由採買在地小吃與宵夜後返回飯店。', mapQuery: '臺東觀光夜市' }
       ],
       // Day 3: 12/27 (日)
       [
-        { time: '08:30', type: '交通', title: '飯店退房集合出發', note: '請檢查房內個人物品並繳回房卡，將大件行李放上遊覽車。', mapQuery: '鮪魚家族飯店臺東館' },
-        { time: '09:10-10:10', type: '景點', title: '多良車站', note: '全台灣最美海景車站，觀賞火車穿越太平洋山海同框。', mapQuery: '台東 多良車站' },
-        { time: '10:20-11:20', type: '景點', title: '大武生態教育館', note: '認識南迴海岸與台灣油杉自然生態。', mapQuery: '台東 大武山自然保留區生態教育館' },
-        { time: '12:00-13:00', type: '餐飲', title: '午餐｜知本風味合菜', note: '享用台東在地特色午餐，依桌次入座。', mapQuery: '台東 知本' },
-        { time: '13:20-14:00', type: '景點', title: '國立臺東大學（圖書資訊館）', note: '世界八大特色金字塔綠建築圖書館拍照打卡。', mapQuery: '國立臺東大學圖書資訊館' },
-        { time: '14:20-14:40', type: '景點', title: '阿美釋迦麻糬館（購買伴手禮）', note: '採買台東釋迦餅、麻糬與在地名產。', mapQuery: '台東 阿美釋迦麻糬館' },
-        { time: '15:25-19:47', type: '交通', title: '搭乘台鐵 427 次（臺東 → 松山）', note: '訂單號 A000753670（11車 / 12車），預計 19:47 平安返抵松山站！', mapQuery: '臺東車站' }
+        { time: '08:30', type: '交通', title: '退房集合・飯店出發', note: '請提前辦理退房並將大件行李帶上遊覽車，再次檢查房內有無遺漏物品。', mapQuery: '鮪魚家族飯店臺東館' },
+        { time: '09:10-10:10', type: '景點', title: '多良車站', note: '全台最美海景火車站，欣賞火車駛過蔚藍太平洋的絕美瞬間。', mapQuery: '台東 多良車站' },
+        { time: '10:20-11:20', type: '景點', title: '大武生態教育館', note: '認識南迴山海自然生態與在地保育故事。', mapQuery: '台東 大武生態教育館' },
+        { time: '12:00-13:00', type: '餐飲', title: '午餐：知本地區', note: '享用知本風味午餐，依分組桌次入座。', mapQuery: '台東 知本' },
+        { time: '13:20-14:00', type: '景點', title: '國立臺東大學（金字塔圖書館）', note: '打卡世界八大特色建築「綠色金字塔圖書館」與靜心湖畔。', mapQuery: '國立臺東大學圖書資訊館' },
+        { time: '14:20-14:40', type: '景點', title: '阿美釋迦麻糬館（伴手禮）', note: '最後採買台東名產釋迦、麻糬與地瓜酥的好時機！', mapQuery: '台東 阿美釋迦麻糬館' },
+        { time: '15:25-19:47', type: '交通', title: '搭乘台鐵 427 次（臺東 → 松山）', note: '新自強 EMU3000，本團位於 11 車與 12 車（訂單單號 A000753670），平安賦歸！', mapQuery: '臺東火車站' }
       ]
     ];
 
     // =========================================================================
-    // 5. 鮪魚家族飯店臺東館周邊店家（含好樂迪 KTV）
+    // 5. 鮪魚家族飯店臺東館 周邊精選店家（含好樂迪 KTV）
     // =========================================================================
     const NEARBY_PLACES = [
       {
-        name: '7-ELEVEN 寶桑門市',
+        name: '7-ELEVEN 臺東中華門市',
         category: '便利採買',
-        walk: '步行 1 分鐘',
+        walk: '約 1 分鐘',
         hours: '24 小時營業',
-        desc: '就在飯店斜對面！臨時買飲料、零食、熱食或忘記帶的日用品最方便。',
-        query: '7-ELEVEN 寶桑門市 台東'
+        desc: '就在飯店斜對面，買飲料、零食、宵夜、暖暖包或補買牙刷最方便。',
+        query: '7-ELEVEN 台東市中華路一段'
       },
       {
         name: '寶雅 POYA 台東中華店',
         category: '便利採買',
-        walk: '步行 3 分鐘',
-        hours: '10:00 – 22:00',
-        desc: '忘記帶牙刷、牙膏、保養品、防風配件或零食飲料，這裡一次補齊！',
+        walk: '約 3 分鐘',
+        hours: '10:00 – 22:30',
+        desc: '忘記帶盥洗用品、保養品、隱形眼鏡藥水或襪子，走路過來一次補齊！',
         query: '寶雅 台東中華店'
-      },
-      {
-        name: '全家便利商店 台東中正店',
-        category: '便利採買',
-        walk: '步行 3 分鐘',
-        hours: '24 小時營業',
-        desc: '買霜淇淋、咖啡或宵夜泡麵的好去處。',
-        query: '全家便利商店 台東中正店'
       },
       {
         name: '好樂迪 KTV 台東店',
         category: '逛街夜遊',
-        walk: '步行 2 分鐘',
-        hours: '週五 11:00–05:00 / 週六 10:00–05:00',
-        desc: '臺東市中華路一段 572 號（089-330-055）。晚上回飯店想續攤歡唱，走 2 分鐘就到！',
-        query: '好樂迪KTV 台東店'
+        walk: '約 2 分鐘',
+        hours: '週五～週日 24 小時 / 平日 11:00–06:00',
+        desc: '臺東市中華路一段 572 號（089-333-155），離飯店超近，晚上想揪同仁續攤歡唱首選！',
+        query: '好樂迪 台東店'
       },
       {
-        name: '鐵花村・慢市集 & 波浪屋',
+        name: '鐵花村・波浪屋慢市集',
         category: '逛街夜遊',
-        walk: '步行 6 分鐘',
-        hours: '市集約 17:00 – 22:00（燈海全晚亮燈）',
-        desc: '台東夜晚必逛！熱氣球彩繪燈海、原創手作市集與文創貨櫃屋，散步拍照超有氣氛。',
-        query: '鐵花村音樂聚落 台東'
+        walk: '約 5 分鐘',
+        hours: '約 17:00 – 22:00',
+        desc: '台東必逛文創市集與熱氣球彩繪燈海，晚上散步拍照氣氛超棒。',
+        query: '鐵花新聚落 台東'
       },
       {
-        name: '台東秀泰影城 / 秀泰生活',
+        name: '台東秀泰影城 & 商場',
         category: '逛街夜遊',
-        walk: '步行 5 分鐘',
+        walk: '約 5 分鐘',
         hours: '11:00 – 22:00（影城視場次）',
-        desc: '商場內有星巴克、Uniqlo、誠品與電影院，晚上想吹冷氣逛街或看晚場電影都很近。',
+        desc: '有電影院、星巴克、Uniqlo 與伴手禮商店，下雨天也能輕鬆逛。',
         query: '台東秀泰生活'
       },
       {
         name: '臺東觀光夜市（正氣路）',
         category: '逛街夜遊',
-        walk: '步行 6 分鐘',
-        hours: '每週四、五、六 17:00 – 23:00',
-        desc: '我們住的週五、週六兩晚都有營業！在地小吃、烤肉、水果與遊戲攤位一次逛足。',
+        walk: '約 6 分鐘',
+        hours: '週四～週六 17:00 – 23:00',
+        desc: '我們住的週五、週六兩晚都有開！烤肉刈包、東山鴨頭、釋迦果汁應有盡有。',
         query: '臺東觀光夜市'
       },
       {
         name: '阿鋐炸雞專賣店',
         category: '宵夜甜品',
-        walk: '步行 5 分鐘',
+        walk: '約 5 分鐘',
         hours: '11:00 – 23:00',
-        desc: '台東在地人激推的古早味炸雞！外酥內嫩多汁，晚上買回飯店配飲料超邪惡。',
+        desc: '在地人激推的台東必吃炸雞！外酥內嫩多汁，晚上買回飯店當宵夜超邪惡。',
         query: '阿鋐炸雞專賣店 台東'
       },
       {
-        name: '藍蜻蜓速食專賣店',
+        name: '叮哥茶飲（台東人氣手搖）',
         category: '宵夜甜品',
-        walk: '步行 7 分鐘',
-        hours: '10:30 – 23:00',
-        desc: '台東經典排隊名店，招牌炸雞全餐與雞塊人氣超高。',
-        query: '藍蜻蜓速食專賣店 台東'
+        walk: '約 3 分鐘',
+        hours: '09:30 – 22:00',
+        desc: '花東必喝手搖飲！推薦洛神花茶、紅烏龍鮮奶茶、初鹿鮮奶茶。',
+        query: '叮哥茶飲 台東中華店'
       },
       {
-        name: '叮哥茶飲 台東正氣店',
+        name: '寶桑湯圓',
         category: '宵夜甜品',
-        walk: '步行 4 分鐘',
-        hours: '09:00 – 22:00',
-        desc: '花東限定必喝手搖飲！推薦洛神花茶、紅烏龍鮮奶茶、初鹿鮮奶茶。',
-        query: '叮哥茶飲 台東正氣店'
+        walk: '約 6 分鐘',
+        hours: '14:00 – 22:00',
+        desc: '冷冷的天氣來一碗熱呼呼的手工脆圓、紅豆湯圓，暖胃又滿足。',
+        query: '寶桑湯圓 台東'
       },
       {
         name: '林家臭豆腐',
         category: '宵夜甜品',
-        walk: '步行 5 分鐘',
-        hours: '14:00 – 20:00（售完為止）',
-        desc: '正氣路超人氣排隊美食，酥脆臭豆腐搭配滿滿九層塔與泡菜，建議早點去買。',
+        walk: '約 6 分鐘',
+        hours: '14:00 – 20:00（週六至 20:30）',
+        desc: '正氣路排隊名店，搭配九層塔與爽脆泡菜超刷嘴，提醒關店較早建議早點去買。',
         query: '台東 林家臭豆腐'
-      },
-      {
-        name: '寶桑湯圓（正氣路）',
-        category: '宵夜甜品',
-        walk: '步行 5 分鐘',
-        hours: '14:00 – 22:00',
-        desc: '超過 70 年老字號手工湯圓，冬天晚上來一碗熱呼呼的綜合紅豆湯圓超幸福！',
-        query: '台東 寶桑湯圓'
       },
       {
         name: '寶桑豆花',
         category: '宵夜甜品',
-        walk: '步行 6 分鐘',
-        hours: '14:00 – 21:50',
-        desc: '傳統古早味綿密豆花，可加薑汁熱湯，暖胃又不甜膩。',
+        walk: '約 6 分鐘',
+        hours: '14:00 – 21:30',
+        desc: '古早味綿密手工豆花，可選熱薑汁湯底，滑順不甜膩。',
         query: '台東 寶桑豆花'
+      },
+      {
+        name: '藍蜻蜓速食專賣店',
+        category: '宵夜甜品',
+        walk: '約 7 分鐘',
+        hours: '10:30 – 23:00',
+        desc: '台東經典老字號炸雞漢堡店，和阿鋐炸雞各有擁護者，值得朝聖！',
+        query: '藍蜻蜓速食專賣店 台東'
       }
     ];
 
     // =========================================================================
-    // 6. 必帶物品清單資料（支援 localStorage 自動記憶勾選）
+    // 6. 必帶物品清單（儲存於 localStorage）
     // =========================================================================
+    const CHECKLIST_STORAGE_KEY = 'philly_taitung_2026_checklist_v1';
     const CHECKLIST_DATA = [
       {
-        group: '🪪 重要證件與盥洗備品',
+        group: '🪪 證件與環保備品（必備）',
         items: [
-          { id: 'id_cards', label: '個人證件（身分證、健保卡、敬老卡...）', desc: '搭車驗票與飯店入住使用。' },
-          { id: 'toiletries', label: '個人盥洗用品（牙刷、牙膏、梳子、刮鬍刀）', desc: '鮪魚家族飯店響應環保，不主動提供一次性備品！' }
+          { id: 'id_cards', label: '個人證件（身分證、健保卡、敬老卡...）', desc: '供搭車驗票及飯店入住核對使用。' },
+          { id: 'toiletries', label: '個人盥洗用品（牙刷、牙膏、梳子、刮鬍刀）', desc: '鮪魚家族飯店不主動提供一次性備品，務必自備！' },
+          { id: 'cash_card', label: '現金 / 提款卡 / 悠遊卡', desc: '夜市小吃、伴手禮與個人消費使用。' }
         ]
       },
       {
         group: '🧥 保暖防風穿搭',
         items: [
-          { id: 'jacket', label: '防風厚外套、帽子或圍巾', desc: '12/26–27 轉冷且東海岸（三仙台、多良車站）海風大。' },
-          { id: 'shoes', label: '好走的運動鞋', desc: '伯朗大道騎電動車、三仙台步行與逛夜市必備。' }
+          { id: 'coat', label: '防風厚外套', desc: '12/26–27 冷空氣南下轉冷，三仙台與多良車站海風偏強。' },
+          { id: 'hat_scarf', label: '帽子、圍巾或輕便保暖配件', desc: '東海岸吹風或伯朗大道騎車時防風保暖。' },
+          { id: 'shoes', label: '好走的運動鞋 / 休閒鞋', desc: '適合伯朗大道騎車、三仙台與史前館步行。' }
         ]
       },
       {
         group: '💊 個人藥品與實用小物',
         items: [
-          { id: 'medicine', label: '暈車藥與個人常備藥品', desc: '東海岸與南迴山路較彎，容易暈車的家人建議自備。' },
-          { id: 'umbrella', label: '輕便摺疊傘', desc: '12/25 台東可能有局部偶陣雨。' },
-          { id: 'powerbank', label: '行動電源 & 充電線', desc: '長途火車車程與沿途拍照耗電量較高。' },
-          { id: 'bottle', label: '保溫瓶', desc: '隨時補充溫熱開水，兼顧環保與保暖。' }
+          { id: 'medicine', label: '個人常備藥 / 暈車藥', desc: '東海岸與南迴山路較彎，容易暈車的家人建議自備暈車藥。' },
+          { id: 'umbrella', label: '輕便摺疊傘', desc: '12/25 鋒面通過偶有陣雨，隨身攜帶最安心。' },
+          { id: 'powerbank', label: '手機充電器 & 行動電源', desc: '火車車程約 4 小時加上景點拍照很耗電。' },
+          { id: 'bottle', label: '個人保溫瓶', desc: '天冷隨時補充溫開水，環保又方便。' }
         ]
       }
     ];
 
     // =========================================================================
-    // 工具函式
+    // 共用工具函式
     // =========================================================================
-    function getAllPassengers() {
-      const list = [];
-      STAFF_DATA.forEach(s => {
-        list.push({
-          displayName: s.name,
-          searchName: s.name,
-          bus: s.bus,
-          dining: s.dining,
-          room: s.room,
-          goSeat: s.goSeat,
-          backSeat: s.backSeat,
-          isVeg: !!s.isVeg,
-          isFamily: false
-        });
-        (s.families || []).forEach(f => {
-          list.push({
-            displayName: f.name,
-            searchName: s.name,
-            bus: f.bus,
-            dining: f.dining,
-            room: f.room,
-            goSeat: f.goSeat,
-            backSeat: f.backSeat,
-            isVeg: !!f.isVeg,
-            isFamily: true
-          });
-        });
-      });
-      return list;
-    }
-
     function getMapUrl(query) {
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     }
@@ -918,9 +893,44 @@
       return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=walking`;
     }
 
+    // 展開所有 66 位乘客清單（含同仁與家人），方便火車、遊覽車、桌次統計
+    function getAllPassengers() {
+      const list = [];
+      STAFF_DATA.forEach(s => {
+        list.push({
+          displayName: s.name,
+          searchName: s.name,
+          isFamily: false,
+          isVeg: !!s.isVeg,
+          bus: s.bus,
+          dining: s.dining,
+          room: s.room,
+          goSeat: s.goSeat,
+          backSeat: s.backSeat
+        });
+        if (Array.isArray(s.families)) {
+          s.families.forEach(f => {
+            list.push({
+              displayName: f.label,
+              searchName: s.name,
+              isFamily: true,
+              isVeg: false,
+              bus: f.bus,
+              dining: f.dining,
+              room: f.room,
+              goSeat: f.goSeat,
+              backSeat: f.backSeat
+            });
+          });
+        }
+      });
+      return list;
+    }
+
     function loadChecklistState() {
       try {
-        return JSON.parse(localStorage.getItem('philly_taitung_2026_checklist') || '{}');
+        const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
       } catch (e) {
         return {};
       }
@@ -928,14 +938,100 @@
 
     function saveChecklistState(state) {
       try {
-        localStorage.setItem('philly_taitung_2026_checklist', JSON.stringify(state));
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        // 忽略隱私模式儲存限制
+        // 忽略無痕模式或儲存空間限制錯誤
       }
     }
 
     // =========================================================================
-    // 分頁切換與快速查詢
+    // 🌤️ 天氣預報渲染與即時更新（Open-Meteo 台東市 22.7583, 121.1444）
+    // =========================================================================
+    function wmoToWeather(code) {
+      if (code === 0) return { icon: '☀️', desc: '晴朗好天氣' };
+      if (code <= 3) return { icon: '⛅', desc: '多雲時晴' };
+      if (code <= 48) return { icon: '☁️', desc: '多雲陰天' };
+      if (code <= 67 || (code >= 80 && code <= 82)) return { icon: '🌦️', desc: '短暫陣雨' };
+      if (code >= 95) return { icon: '⛈️', desc: '雷陣雨' };
+      return { icon: '🌤️', desc: '多雲偶雨' };
+    }
+
+    function renderHomeWeather() {
+      const grid = document.getElementById('homeWeatherGrid');
+      if (!grid) return;
+
+      grid.innerHTML = WEATHER_DATA.map((w, idx) => `
+        <button type="button" onclick="openItineraryDay(${idx})" class="text-left bg-slate-50 hover:bg-tealLight/70 border border-slate-100 hover:border-teal-200 rounded-xl p-2.5 transition active:scale-95">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold text-tealMain">${w.shortDate}</span>
+            <span class="text-lg leading-none">${w.icon}</span>
+          </div>
+          <div class="text-xs font-bold text-slate-800">${w.min}° – ${w.max}°C</div>
+          <div class="text-[10px] text-slate-500 mt-0.5 truncate">${w.desc}</div>
+          <div class="text-[10px] text-sky-600 font-medium mt-0.5">💧 降雨 ${w.rain}%</div>
+        </button>
+      `).join('');
+    }
+
+    function renderDayWeatherBanner(dayIdx) {
+      const banner = document.getElementById('dayWeatherBanner');
+      const w = WEATHER_DATA[dayIdx];
+      if (!banner || !w) return;
+
+      banner.innerHTML = `
+        <div class="bg-gradient-to-r from-sky-50 to-tealLight border border-teal-200/80 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl leading-none">${w.icon}</span>
+              <div>
+                <div class="text-xs font-bold text-tealDark">${w.dayLabel}｜${w.shortDate} 台東天氣</div>
+                <div class="text-sm font-bold text-slate-800">${w.desc}・${w.min}°C ～ ${w.max}°C</div>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white/90 text-sky-700 border border-sky-200 shrink-0">💧 ${w.rain}%</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed bg-white/75 rounded-xl px-2.5 py-1.5 border border-white">
+            🧥 ${w.tip}
+          </p>
+        </div>
+      `;
+    }
+
+    async function fetchLiveWeather() {
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=22.7583&longitude=121.1444&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&start_date=2026-12-25&end_date=2026-12-27';
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.daily || !Array.isArray(data.daily.time)) return;
+
+        data.daily.time.forEach((dateStr, i) => {
+          const target = WEATHER_DATA.find(w => w.date === dateStr);
+          if (!target) return;
+          const mapped = wmoToWeather(data.daily.weather_code[i]);
+          target.icon = mapped.icon;
+          target.desc = mapped.desc;
+          target.min = Math.round(data.daily.temperature_2m_min[i]);
+          target.max = Math.round(data.daily.temperature_2m_max[i]);
+          if (typeof data.daily.precipitation_probability_max[i] === 'number') {
+            target.rain = data.daily.precipitation_probability_max[i];
+          }
+        });
+
+        const badge = document.getElementById('weatherStatusBadge');
+        if (badge) {
+          badge.textContent = '即時更新';
+          badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold';
+        }
+        renderHomeWeather();
+        renderDayWeatherBanner(currentDayIdx);
+      } catch (err) {
+        // 離線或 API 逾時時自動保留內建預報資料
+      }
+    }
+
+    // =========================================================================
+    // 🧭 主分頁導覽切換
     // =========================================================================
     function switchTab(tabId) {
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
@@ -951,9 +1047,18 @@
         activeNav.classList.remove('text-slate-400');
         activeNav.classList.add('text-tealMain', 'font-bold');
       }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function openItineraryDay(dayIdx) {
+      renderItinerary(dayIdx);
+      switchTab('itinerary');
+    }
+
+    // =========================================================================
+    // 🔍 分頁 1：個人與同行家人查詢
+    // =========================================================================
     function quickSearch(keyword) {
       switchTab('search');
       const input = document.getElementById('searchInput');
@@ -972,107 +1077,6 @@
       }
     }
 
-    function openDayFromWeather(dayIdx) {
-      switchTab('itinerary');
-      renderItinerary(dayIdx);
-    }
-
-    // =========================================================================
-    // 🌤️ 天氣預報渲染與 Open-Meteo 即時抓取
-    // =========================================================================
-    function mapWmoCode(code) {
-      if (code === 0) return { icon: '☀️', desc: '晴朗無雲' };
-      if (code <= 2) return { icon: '⛅', desc: '晴時多雲' };
-      if (code === 3) return { icon: '☁️', desc: '陰天多雲' };
-      if (code >= 45 && code <= 48) return { icon: '🌫️', desc: '起霧陰涼' };
-      if (code >= 51 && code <= 67) return { icon: '🌦️', desc: '陰時偶陣雨' };
-      if (code >= 80 && code <= 82) return { icon: '🌧️', desc: '短暫陣雨' };
-      if (code >= 95) return { icon: '⛈️', desc: '雷陣雨' };
-      return { icon: '⛅', desc: '多雲時晴' };
-    }
-
-    function renderHomeWeather() {
-      const grid = document.getElementById('homeWeatherGrid');
-      if (!grid) return;
-      grid.innerHTML = WEATHER_DATA.map((w, idx) => `
-        <button type="button" onclick="openDayFromWeather(${idx})" class="bg-slate-50 hover:bg-tealLight border border-slate-100 hover:border-teal-200 rounded-xl p-2.5 text-center transition active:scale-95">
-          <div class="text-[11px] font-bold text-slate-500">${w.label}</div>
-          <div class="text-2xl my-1">${w.icon}</div>
-          <div class="text-xs font-bold text-slate-800">${w.min}°–${w.max}°</div>
-          <div class="text-[10px] text-sky-600 font-medium mt-0.5">💧 ${w.pop}%</div>
-        </button>
-      `).join('');
-    }
-
-    function renderDayWeatherBanner(dayIdx) {
-      const banner = document.getElementById('dayWeatherBanner');
-      if (!banner) return;
-      const w = WEATHER_DATA[dayIdx];
-      if (!w) return;
-      banner.innerHTML = `
-        <div class="bg-gradient-to-r from-sky-50 to-tealLight border border-teal-100 rounded-2xl p-3.5 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">${w.icon}</span>
-              <div>
-                <div class="text-xs font-bold text-slate-800">${w.dayTitle}（${w.label}）台東天氣：${w.desc}</div>
-                <div class="text-[11px] text-slate-600 mt-0.5">氣溫 <strong>${w.min}°C ～ ${w.max}°C</strong>｜降雨機率 <strong>${w.pop}%</strong></div>
-              </div>
-            </div>
-          </div>
-          <p class="text-[11px] text-tealDark bg-white/75 rounded-xl px-2.5 py-1.5 border border-teal-100/80 leading-relaxed">
-            💡 ${w.tip}
-          </p>
-        </div>
-      `;
-    }
-
-    async function fetchLiveWeather() {
-      try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=22.7583&longitude=121.1444&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=14';
-        const res = await fetch(url);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data || !data.daily || !data.daily.time) return;
-
-        let updated = false;
-        WEATHER_DATA.forEach(w => {
-          const idx = data.daily.time.indexOf(w.date);
-          if (idx !== -1) {
-            const mapped = mapWmoCode(data.daily.weather_code[idx]);
-            w.icon = mapped.icon;
-            w.desc = mapped.desc;
-            w.min = Math.round(data.daily.temperature_2m_min[idx]);
-            w.max = Math.round(data.daily.temperature_2m_max[idx]);
-            w.pop = data.daily.precipitation_probability_max[idx] ?? w.pop;
-            updated = true;
-          }
-        });
-
-        if (updated) {
-          const badge = document.getElementById('weatherStatusBadge');
-          if (badge) {
-            badge.textContent = '即時預報';
-            badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold';
-          }
-          renderHomeWeather();
-          renderDayWeatherBanner(currentDayIdx);
-        }
-      } catch (e) {
-        // 離線或連線失敗時自動保留內建預報
-      }
-    }
-
-    // =========================================================================
-    // 🔍 分頁 1：個人與同行家人查詢
-    // =========================================================================
-    function getRoommates(roomNo, excludeName) {
-      const roomObj = ROOMS_DATA.find(r => r.room === roomNo);
-      if (!roomObj) return '請見分房總表';
-      const others = roomObj.members.filter(m => m !== excludeName);
-      return others.length > 0 ? others.join('、') : '單人入住';
-    }
-
     function handleSearch() {
       const input = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
@@ -1081,31 +1085,36 @@
       if (!input || !container) return;
 
       const keyword = input.value.trim();
-      if (clearBtn) clearBtn.classList.toggle('hidden', !keyword);
-      if (weatherCard) weatherCard.classList.toggle('hidden', !!keyword);
+
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !keyword);
+      }
+      if (weatherCard) {
+        weatherCard.classList.toggle('hidden', !!keyword);
+      }
 
       if (!keyword) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 text-center">
-            <div class="text-3xl mb-2">🌴</div>
-            <div class="text-sm font-bold text-slate-700">輸入姓名即可查詢專屬旅遊卡片</div>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-              一次掌握您的去回程火車座位、遊覽車車號、用餐桌次、<br>鮪魚家族飯店房號與同房室友（含同行家人資訊）。
+            <div class="text-3xl mb-2">👋</div>
+            <h3 class="text-sm font-bold text-slate-800 mb-1">輸入姓名，馬上查詢專屬旅遊資訊</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              一次顯示您的<strong>台鐵去回程座位、遊覽車車號、用餐桌次、住宿房號與室友</strong>，若有攜帶家人也會一併完整呈現！
             </p>
           </div>
         `;
         return;
       }
 
-      const kw = keyword.toLowerCase();
+      const lowerKey = keyword.toLowerCase();
       const matches = STAFF_DATA.filter(s => {
-        if (s.name.toLowerCase().includes(kw)) return true;
-        if ((s.aliases || []).some(a => a.toLowerCase().includes(kw))) return true;
-        if (s.room.includes(kw)) return true;
-        if (s.dining.includes(kw)) return true;
-        if (kw === '素食' && s.isVeg) return true;
-        if (kw === '家人' && (s.families || []).length > 0) return true;
-        if ((s.families || []).some(f => f.name.toLowerCase().includes(kw) || f.room.includes(kw))) return true;
+        if (s.name.toLowerCase().includes(lowerKey)) return true;
+        if (s.room.includes(keyword)) return true;
+        if (s.dining.includes(keyword)) return true;
+        if (s.isVeg && keyword.includes('素')) return true;
+        if (s.aliases && s.aliases.some(a => a.toLowerCase().includes(lowerKey))) return true;
+        if (keyword === '家人' && s.families && s.families.length > 0) return true;
+        if (s.families && s.families.some(f => f.label.includes(keyword) || f.room.includes(keyword))) return true;
         return false;
       });
 
@@ -1113,37 +1122,40 @@
         container.innerHTML = `
           <div class="bg-white rounded-2xl shadow-sm border border-rose-100 p-5 text-center">
             <div class="text-2xl mb-1.5">🤔</div>
-            <div class="text-sm font-bold text-rose-600">找不到「${keyword}」的資料</div>
-            <p class="text-xs text-slate-400 mt-1">請確認姓名或房號是否正確，或改用「分組總表」瀏覽。</p>
+            <div class="text-sm font-bold text-rose-600">找不到「${keyword}」的相關資料</div>
+            <p class="text-xs text-slate-500 mt-1">請確認姓名或房號是否正確，或點選上方快選標籤。</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = matches.map(s => {
-        const roommates = getRoommates(s.room, s.name);
         const roomObj = ROOMS_DATA.find(r => r.room === s.room);
         const roomType = roomObj ? roomObj.type : '';
+        const roommates = roomObj
+          ? (roomObj.members.filter(m => m !== s.name).join('、') || '單人入住')
+          : '—';
 
+        // 同行家人資訊區塊
         const familyHtml = (s.families && s.families.length > 0)
           ? `
-            <div class="mt-3 pt-3 border-t border-dashed border-slate-200">
+            <div class="mt-3 pt-3 border-t border-amber-200/80 bg-amber-50/70 -mx-4 -mb-4 px-4 py-3.5 rounded-b-2xl">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-amber-800">👨‍👩‍👧‍👦 同行家人資訊（${s.families.length} 位）</span>
+                <span class="text-xs font-bold text-amber-800">👨‍👩‍👧‍👦 同行家人資訊（共 ${s.families.length} 位）</span>
               </div>
               <div class="space-y-2">
                 ${s.families.map(f => {
-                  const sameRoom = f.room === s.room;
+                  const diffRoomTag = f.room !== s.room
+                    ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">另住 ${f.room} 房</span>`
+                    : `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-tealLight text-tealMain">同住 ${f.room} 房</span>`;
                   return `
-                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5 text-xs">
-                      <div class="flex items-center justify-between font-bold text-amber-900 mb-1.5">
-                        <span>${f.name}</span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-800">
-                          🏨 ${f.room} 房${sameRoom ? '（同房）' : '（家人房）'}
-                        </span>
+                    <div class="bg-white/95 rounded-xl p-2.5 border border-amber-200/70">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold text-slate-800">${f.label}</span>
+                        ${diffRoomTag}
                       </div>
                       <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600">
-                        <div>🚌 遊覽車：<strong class="text-slate-800">第 ${f.bus} 車</strong></div>
+                        <div>🚌 遊覽車：<strong class="text-slate-800">第 ${f.bus} 車 (${BUS_PLATES[f.bus]})</strong></div>
                         <div>🍽️ 桌次：<strong class="text-slate-800">${f.dining}</strong></div>
                         <div class="col-span-2">🚆 去程 410：<strong class="text-slate-800">${f.goSeat}</strong></div>
                         <div class="col-span-2">🚆 回程 427：<strong class="text-slate-800">${f.backSeat}</strong></div>
@@ -1172,8 +1184,8 @@
                   <div class="text-[11px] text-slate-400">鮪魚家族飯店臺東館・${s.room} 房</div>
                 </div>
               </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-200">
-                🚌 第 ${s.bus} 車
+              <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-200 text-right leading-tight">
+                🚌 第 ${s.bus} 車<br><span class="text-[10px] font-mono">${BUS_PLATES[s.bus]}</span>
               </span>
             </div>
 
@@ -1480,9 +1492,13 @@
       const container = document.getElementById('busContainer');
       if (!container) return;
 
+      const plate = BUS_PLATES[busNum] || '';
       container.innerHTML = `
         <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
-          <div class="text-sm font-bold text-slate-800">🚌 遊覽車第 ${busNum} 車名單</div>
+          <div>
+            <div class="text-sm font-bold text-slate-800">🚌 遊覽車第 ${busNum} 車名單</div>
+            <div class="text-xs font-bold text-cyan-700 mt-0.5">車牌號碼：<span class="font-mono bg-cyan-50 px-1.5 py-0.5 rounded border border-cyan-200">${plate}</span></div>
+          </div>
           <span class="text-xs font-bold text-cyan-700 bg-cyan-50 px-2.5 py-0.5 rounded-full">共 ${members.length} 人</span>
         </div>
         <div class="grid grid-cols-3 gap-2">
