@@ -469,7 +469,7 @@
         ]
       },
       {
-        name: '卓逸卉', aliases: [], bus: 1, dining: '第 7 桌', room: '908', isVeg: false,
+        name: '卓逸卉', aliases: [], bus: 1, dining: '第 7 桌', room: '1101', isVeg: false,
         goSeat: '10車 25號(靠窗)', backSeat: '11車 21號(靠窗)', families: []
       },
       {
@@ -480,7 +480,7 @@
         ]
       },
       {
-        name: '簡辰潔', aliases: ['素食'], bus: 1, dining: '素食桌', room: '908', isVeg: true,
+        name: '簡辰潔', aliases: ['素食'], bus: 1, dining: '素食桌', room: '1101', isVeg: true,
         goSeat: '10車 27號(靠走道)', backSeat: '11車 23號(靠走道)', families: []
       },
       {
@@ -491,10 +491,10 @@
         ]
       },
       {
-        name: '洪怡婷', aliases: [], bus: 1, dining: '第 7 桌', room: '711', isVeg: false,
+        name: '洪怡婷', aliases: [], bus: 1, dining: '第 7 桌', room: '701', isVeg: false,
         goSeat: '10車 28號(靠走道)', backSeat: '11車 26號(靠窗)',
         families: [
-          { label: '洪怡婷家人', bus: 1, dining: '第 7 桌', room: '711', goSeat: '10車 26號(靠窗)', backSeat: '11車 28號(靠走道)' }
+          { label: '洪怡婷家人', bus: 1, dining: '第 7 桌', room: '701', goSeat: '10車 26號(靠窗)', backSeat: '11車 28號(靠走道)' }
         ]
       },
       {
@@ -609,8 +609,8 @@
         name: '楊淳雅', aliases: [], bus: 2, dining: '第 3 桌', room: '702', isVeg: false,
         goSeat: '10車 20號(靠走道)', backSeat: '11車 37號(靠窗)',
         families: [
-          { label: '楊淳雅家人 1', bus: 2, dining: '第 3 桌', room: '811', goSeat: '10車 17號(靠窗)', backSeat: '11車 38號(靠窗)' },
-          { label: '楊淳雅家人 2', bus: 2, dining: '第 3 桌', room: '811', goSeat: '10車 19號(靠走道)', backSeat: '11車 40號(靠走道)' }
+          { label: '楊淳雅家人 1', bus: 2, dining: '第 3 桌', room: '1017', goSeat: '10車 17號(靠窗)', backSeat: '11車 38號(靠窗)' },
+          { label: '楊淳雅家人 2', bus: 2, dining: '第 3 桌', room: '1017', goSeat: '10車 19號(靠走道)', backSeat: '11車 40號(靠走道)' }
         ]
       },
       {
@@ -665,10 +665,10 @@
         goSeat: '10車 3號(靠走道)', backSeat: '11車 52號(靠走道)', families: []
       },
       {
-        name: '祁貴梅', aliases: [], bus: 2, dining: '第 1 桌', room: '701', isVeg: false,
+        name: '祁貴梅', aliases: [], bus: 2, dining: '第 1 桌', room: '711', isVeg: false,
         goSeat: '未列於團票名單', backSeat: '11車 30號(靠窗)',
         families: [
-          { label: '祁貴梅家人', bus: 2, dining: '第 1 桌', room: '701', goSeat: '未列於團票名單', backSeat: '11車 32號(靠走道)' }
+          { label: '祁貴梅家人', bus: 2, dining: '第 1 桌', room: '711', goSeat: '未列於團票名單', backSeat: '11車 32號(靠走道)' }
         ]
       }
     ];
@@ -678,10 +678,10 @@
     // =========================================================================
     const ROOMS_DATA = [
       // 2人房 (22)
-      { room: '701', type: '2人房', members: ['祁貴梅', '祁貴梅家人'], note: '' },
+      { room: '701', type: '2人房', members: ['洪怡婷', '洪怡婷家人'], note: '' },
       { room: '708', type: '2人房', members: ['李雅惠', '李雅惠家人'], note: '' },
       { room: '709', type: '2人房', members: ['張珈瑜', '張珈瑜家人'], note: '' },
-      { room: '711', type: '2人房', members: ['洪怡婷', '洪怡婷家人'], note: '' },
+      { room: '711', type: '2人房', members: ['祁貴梅', '祁貴梅家人'], note: '' },
       { room: '713', type: '2人房', members: ['總監家人 1', '總監家人 2'], note: '總監家人房' },
       { room: '715', type: '2人房', members: ['總監', '歐良貞'], note: '' },
       { room: '717', type: '2人房', members: ['羅筱筠', '羅筱筠家人'], note: '' },
@@ -690,7 +690,6 @@
       { room: '807', type: '2人房', members: ['李桂玉', '施金廷'], note: '' },
       { room: '808', type: '2人房', members: ['顧晶云', '顧晶云家人'], note: '' },
       { room: '809', type: '2人房', members: ['廖梓涵', '賴湘陵'], note: '' },
-      { room: '811', type: '2人房', members: ['楊淳雅家人 1', '楊淳雅家人 2'], note: '楊淳雅家人房' },
       { room: '813', type: '2人房', members: ['李雪榕', '李雪榕家人'], note: '' },
       { room: '815', type: '2人房', members: ['王妍晞', '王妍晞家人'], note: '' },
       { room: '817', type: '2人房', members: ['廖珮君', '廖珮君家人 1', '廖珮君家人 2'], note: '含 6 歲以下' },
@@ -698,8 +697,9 @@
       { room: '901', type: '2人房', members: ['周彥廷', '蘇配乾'], note: '' },
       { room: '906', type: '2人房', members: ['盧秋菊', '林玉芬'], note: '' },
       { room: '907', type: '2人房', members: ['鍾季達', '蔣克佑'], note: '' },
-      { room: '908', type: '2人房', members: ['卓逸卉', '簡辰潔'], note: '' },
       { room: '909', type: '2人房', members: ['師嘉瑀', '傅秀卿'], note: '' },
+      { room: '1017', type: '2人房', members: ['楊淳雅家人 1', '楊淳雅家人 2'], note: '楊淳雅家人房' },
+      { room: '1101', type: '2人房', members: ['卓逸卉', '簡辰潔'], note: '' },
       // 4人房 (6)
       { room: '202', type: '4人房', members: ['林靜慧', '洪雯陵', '潘亞絹', '王靖婷'], note: '' },
       { room: '302', type: '4人房', members: ['林均穗', '林均穗家人 1', '林均穗家人 2', '林均穗家人 3'], note: '' },
